@@ -937,7 +937,7 @@ what is different is each linux distro?
 
 ---
 
-<!-- _class: medium -->>
+<!-- _class: medium -->
 
 # Linux containers on Windows
 
