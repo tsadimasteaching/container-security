@@ -34,7 +34,7 @@ This repository contains educational materials for the **Container Security** co
 
 - Docker Engine
 - Ubuntu Server 24.04.2 (VirtualBox) or GitHub Codespaces
-- Tools: `strace`, `trivy`, `grype`, `dive`, `amicontained`
+- Tools: `strace`, `trivy`, `grype`, `dive`
 
 See [Lab.md](Lab.md) for full setup instructions.
 

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 800 456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lifecycle-title lifecycle-desc" id="lifecycle-root">
+    <title id="lifecycle-title">Security across the container lifecycle</title>
+    <desc id="lifecycle-desc">Build, store and ship, and run, each with its risks and defences and the chapter that covers them; monitoring and stronger isolation accompany the running containers.</desc>
+    <defs>
+      <style>#lifecycle-root { font-family: 'Inter', 'Lato', system-ui, sans-serif; color: #1e1e1e; }
+      #lifecycle-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#lifecycle-root .diagram-container { overflow-x: visible; }
+}</style><marker id="lifecycle-lifecycle-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#555555"/></marker><marker id="lifecycle-lifecycle-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6db5"/></marker><marker id="lifecycle-lifecycle-arrow-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e08a1e"/></marker></defs>
+    <rect width="100%" height="100%" fill="#ffffff"/>
+    <path d="M 256,44 H 278" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#lifecycle-lifecycle-arrow)"/>
+    <path d="M 520,44 H 542" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#lifecycle-lifecycle-arrow)"/>
+    <path d="M 664,332 L 664,344 Q 664,352 656,352 L 212,352 Q 204,352 204,360 L 204,374" fill="none" stroke="#555555" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#lifecycle-lifecycle-arrow)"/>
+    <path d="M 596,332 V 374" fill="none" stroke="#555555" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#lifecycle-lifecycle-arrow)"/>
+    <rect x="365" y="342" width="111" height="18" rx="2" fill="#ffffff"/>
+    <text x="420" y="356" fill="#666666" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WHILE IT RUNS</text>
+    <rect x="16" y="16" width="240" height="56" rx="6" fill="#ffffff"/>
+    <rect x="16" y="16" width="240" height="56" rx="6" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="136.0" y="42.0" fill="#ffffff" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Build</text>
+    <text x="136.0" y="60.0" fill="#d0d0d0" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Lab Part 4</text>
+    <rect x="16" y="88" width="240" height="116" rx="6" fill="#ffffff"/>
+    <rect x="16" y="88" width="240" height="116" rx="6" fill="#fdecd5" stroke="#e08a1e" stroke-width="1.2"/>
+    <text x="32" y="112" fill="#9a5a0e" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">RISKS</text>
+    <text x="34" y="138" fill="#9a5a0e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">•</text>
+    <text x="46" y="138" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">malicious base images</text>
+    <text x="34" y="160" fill="#9a5a0e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">•</text>
+    <text x="46" y="160" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">known vulnerabilities</text>
+    <text x="34" y="182" fill="#9a5a0e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">•</text>
+    <text x="46" y="182" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">secrets in layers</text>
+    <rect x="16" y="216" width="240" height="116" rx="6" fill="#ffffff"/>
+    <rect x="16" y="216" width="240" height="116" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="32" y="240" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">DEFENCES</text>
+    <text x="34" y="266" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">•</text>
+    <text x="46" y="266" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">minimal, pinned images</text>
+    <text x="34" y="288" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">•</text>
+    <text x="46" y="288" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">multi-stage, non-root</text>
+    <text x="34" y="310" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">•</text>
+    <text x="46" y="310" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">scanning, SBOM</text>
+    <rect x="280" y="16" width="240" height="56" rx="6" fill="#ffffff"/>
+    <rect x="280" y="16" width="240" height="56" rx="6" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="400.0" y="42.0" fill="#ffffff" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Store and ship</text>
+    <text x="400.0" y="60.0" fill="#d0d0d0" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Lab Part 4</text>
+    <rect x="280" y="88" width="240" height="116" rx="6" fill="#ffffff"/>
+    <rect x="280" y="88" width="240" height="116" rx="6" fill="#fdecd5" stroke="#e08a1e" stroke-width="1.2"/>
+    <text x="296" y="112" fill="#9a5a0e" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">RISKS</text>
+    <text x="298" y="138" fill="#9a5a0e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">•</text>
+    <text x="310" y="138" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">tampered or stale images</text>
+    <text x="298" y="160" fill="#9a5a0e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">•</text>
+    <text x="310" y="160" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">weak registry access</text>
+    <rect x="280" y="216" width="240" height="116" rx="6" fill="#ffffff"/>
+    <rect x="280" y="216" width="240" height="116" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="296" y="240" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">DEFENCES</text>
+    <text x="298" y="266" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">•</text>
+    <text x="310" y="266" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">signing, provenance</text>
+    <text x="298" y="288" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">•</text>
+    <text x="310" y="288" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">registry access control</text>
+    <text x="298" y="310" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">•</text>
+    <text x="310" y="310" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">scanning in the registry</text>
+    <rect x="544" y="16" width="240" height="56" rx="6" fill="#ffffff"/>
+    <rect x="544" y="16" width="240" height="56" rx="6" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="664.0" y="42.0" fill="#ffffff" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Run</text>
+    <text x="664.0" y="60.0" fill="#d0d0d0" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Lab Part 3</text>
+    <rect x="544" y="88" width="240" height="116" rx="6" fill="#ffffff"/>
+    <rect x="544" y="88" width="240" height="116" rx="6" fill="#fdecd5" stroke="#e08a1e" stroke-width="1.2"/>
+    <text x="560" y="112" fill="#9a5a0e" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">RISKS</text>
+    <text x="562" y="138" fill="#9a5a0e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">•</text>
+    <text x="574" y="138" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">privileged containers</text>
+    <text x="562" y="160" fill="#9a5a0e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">•</text>
+    <text x="574" y="160" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">root daemon</text>
+    <text x="562" y="182" fill="#9a5a0e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">•</text>
+    <text x="574" y="182" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">shared kernel</text>
+    <rect x="544" y="216" width="240" height="116" rx="6" fill="#ffffff"/>
+    <rect x="544" y="216" width="240" height="116" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="560" y="240" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">DEFENCES</text>
+    <text x="562" y="266" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">•</text>
+    <text x="574" y="266" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">capabilities, seccomp</text>
+    <text x="562" y="288" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">•</text>
+    <text x="574" y="288" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">AppArmor / SELinux</text>
+    <text x="562" y="310" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">•</text>
+    <text x="574" y="310" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">read-only, limits</text>
+    <rect x="16" y="376" width="376" height="64" rx="6" fill="#ffffff"/>
+    <rect x="16" y="376" width="376" height="64" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="204.0" y="401.8" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Monitor · Lab Part 5</text>
+    <text x="204.0" y="423.0" fill="#1f4e8c" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">eBPF runtime detection, auditing</text>
+    <rect x="408" y="376" width="376" height="64" rx="6" fill="#ffffff"/>
+    <rect x="408" y="376" width="376" height="64" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="596.0" y="401.8" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Isolate · Lab Part 6</text>
+    <text x="596.0" y="423.0" fill="#1f4e8c" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">user namespaces, rootless, gVisor, Kata</text>
+</svg>

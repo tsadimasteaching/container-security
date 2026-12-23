@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 800 404" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="seccomp-title seccomp-desc" id="seccomp-root">
+    <title id="seccomp-title">Seccomp and the capability check filter system calls</title>
+    <desc id="seccomp-desc">Six system calls from a container. write and openat pass both checks and run. chown on a root-owned file passes seccomp but fails the capability check with --cap-drop ALL. mount and init_module are blocked by Docker's default seccomp profile, ptrace by a custom profile; they never reach the capability check.</desc>
+    <defs>
+      <style>#seccomp-root { font-family: 'Inter', 'Lato', system-ui, sans-serif; color: #1e1e1e; }
+      #seccomp-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#seccomp-root .diagram-container { overflow-x: visible; }
+}</style><marker id="seccomp-seccomp-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#555555"/></marker><marker id="seccomp-seccomp-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6db5"/></marker><marker id="seccomp-seccomp-arrow-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e08a1e"/></marker></defs>
+    <rect width="100%" height="100%" fill="#ffffff"/>
+    <line x1="340" y1="70" x2="584" y2="70" stroke="#555555" stroke-width="1.5"/>
+    <path d="M 596,70 H 678" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#seccomp-seccomp-arrow)"/>
+    <line x1="340" y1="128" x2="584" y2="128" stroke="#555555" stroke-width="1.5"/>
+    <path d="M 596,128 H 678" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#seccomp-seccomp-arrow)"/>
+    <line x1="340" y1="186" x2="584" y2="186" stroke="#555555" stroke-width="1.5"/>
+    <path d="M 596,186 H 678" fill="none" stroke="#e08a1e" stroke-width="1.5" marker-end="url(#seccomp-seccomp-arrow-orange)"/>
+    <line x1="340" y1="244" x2="448" y2="244" stroke="#555555" stroke-width="1.5"/>
+    <path d="M 460,244 H 678" fill="none" stroke="#e08a1e" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#seccomp-seccomp-arrow-orange)"/>
+    <line x1="340" y1="302" x2="448" y2="302" stroke="#555555" stroke-width="1.5"/>
+    <path d="M 460,302 H 678" fill="none" stroke="#e08a1e" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#seccomp-seccomp-arrow-orange)"/>
+    <line x1="340" y1="360" x2="448" y2="360" stroke="#555555" stroke-width="1.5"/>
+    <path d="M 460,360 H 678" fill="none" stroke="#e08a1e" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#seccomp-seccomp-arrow-orange)"/>
+    <text x="448" y="28" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">SECCOMP FILTER</text>
+    <text x="584" y="28" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">CAPABILITY CHECK</text>
+    <text x="720" y="28" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">RESULT</text>
+    <text x="16" y="28" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">SYSTEM CALL FROM THE CONTAINER</text>
+    <rect x="16" y="48" width="324" height="44" rx="6" fill="#ffffff"/>
+    <rect x="16" y="48" width="324" height="44" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="28" y="75" fill="#1e1e1e" font-size="14" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">write(1, "hi\n", 3)</text>
+    <rect x="680" y="54" width="104" height="32" rx="6" fill="#ffffff"/>
+    <rect x="680" y="54" width="104" height="32" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="732.0" y="74.9" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">runs</text>
+    <rect x="16" y="106" width="324" height="44" rx="6" fill="#ffffff"/>
+    <rect x="16" y="106" width="324" height="44" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="28" y="133" fill="#1e1e1e" font-size="14" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">openat("/etc/hostname")</text>
+    <rect x="680" y="112" width="104" height="32" rx="6" fill="#ffffff"/>
+    <rect x="680" y="112" width="104" height="32" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="732.0" y="132.9" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">runs</text>
+    <rect x="16" y="164" width="324" height="44" rx="6" fill="#ffffff"/>
+    <rect x="16" y="164" width="324" height="44" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="28" y="184" fill="#1e1e1e" font-size="14" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">chown("/etc/hostname", ...)</text>
+    <text x="28" y="200" fill="#555555" font-size="12" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">with --cap-drop ALL</text>
+    <rect x="680" y="170" width="104" height="32" rx="6" fill="#ffffff"/>
+    <rect x="680" y="170" width="104" height="32" rx="6" fill="#fdecd5" stroke="#e08a1e" stroke-width="1.2"/>
+    <text x="732.0" y="190.9" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">EPERM</text>
+    <rect x="16" y="222" width="324" height="44" rx="6" fill="#ffffff"/>
+    <rect x="16" y="222" width="324" height="44" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="28" y="242" fill="#1e1e1e" font-size="14" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">mount(...)</text>
+    <text x="28" y="258" fill="#555555" font-size="12" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">Docker default profile</text>
+    <rect x="680" y="228" width="104" height="32" rx="6" fill="#ffffff"/>
+    <rect x="680" y="228" width="104" height="32" rx="6" fill="#fdecd5" stroke="#e08a1e" stroke-width="1.2"/>
+    <text x="732.0" y="248.9" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">EPERM</text>
+    <rect x="16" y="280" width="324" height="44" rx="6" fill="#ffffff"/>
+    <rect x="16" y="280" width="324" height="44" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="28" y="300" fill="#1e1e1e" font-size="14" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">init_module(...)</text>
+    <text x="28" y="316" fill="#555555" font-size="12" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">Docker default profile</text>
+    <rect x="680" y="286" width="104" height="32" rx="6" fill="#ffffff"/>
+    <rect x="680" y="286" width="104" height="32" rx="6" fill="#fdecd5" stroke="#e08a1e" stroke-width="1.2"/>
+    <text x="732.0" y="306.9" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">EPERM</text>
+    <rect x="16" y="338" width="324" height="44" rx="6" fill="#ffffff"/>
+    <rect x="16" y="338" width="324" height="44" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="28" y="358" fill="#1e1e1e" font-size="14" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">ptrace(...)</text>
+    <text x="28" y="374" fill="#555555" font-size="12" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">custom profile</text>
+    <rect x="680" y="344" width="104" height="32" rx="6" fill="#ffffff"/>
+    <rect x="680" y="344" width="104" height="32" rx="6" fill="#fdecd5" stroke="#e08a1e" stroke-width="1.2"/>
+    <text x="732.0" y="364.9" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">EPERM</text>
+    <circle cx="448" cy="70" r="11" fill="#ffffff" stroke="#2f6db5" stroke-width="1.5"/>
+    <path d="M 443,70 L 446.5,74 L 453,66" fill="none" stroke="#2f6db5" stroke-width="1.6"/>
+    <circle cx="584" cy="70" r="11" fill="#ffffff" stroke="#2f6db5" stroke-width="1.5"/>
+    <path d="M 579,70 L 582.5,74 L 589,66" fill="none" stroke="#2f6db5" stroke-width="1.6"/>
+    <circle cx="448" cy="128" r="11" fill="#ffffff" stroke="#2f6db5" stroke-width="1.5"/>
+    <path d="M 443,128 L 446.5,132 L 453,124" fill="none" stroke="#2f6db5" stroke-width="1.6"/>
+    <circle cx="584" cy="128" r="11" fill="#ffffff" stroke="#2f6db5" stroke-width="1.5"/>
+    <path d="M 579,128 L 582.5,132 L 589,124" fill="none" stroke="#2f6db5" stroke-width="1.6"/>
+    <circle cx="448" cy="186" r="11" fill="#ffffff" stroke="#2f6db5" stroke-width="1.5"/>
+    <path d="M 443,186 L 446.5,190 L 453,182" fill="none" stroke="#2f6db5" stroke-width="1.6"/>
+    <circle cx="584" cy="186" r="11" fill="#ffffff" stroke="#e08a1e" stroke-width="1.5"/>
+    <path d="M 580,182 L 588,190 M 588,182 L 580,190" stroke="#e08a1e" stroke-width="1.6"/>
+    <circle cx="448" cy="244" r="11" fill="#ffffff" stroke="#e08a1e" stroke-width="1.5"/>
+    <path d="M 444,240 L 452,248 M 452,240 L 444,248" stroke="#e08a1e" stroke-width="1.6"/>
+    <rect x="538" y="234" width="92" height="20" fill="#ffffff"/>
+    <text x="584" y="248" fill="#666666" font-size="12" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle" font-style="italic">not reached</text>
+    <circle cx="448" cy="302" r="11" fill="#ffffff" stroke="#e08a1e" stroke-width="1.5"/>
+    <path d="M 444,298 L 452,306 M 452,298 L 444,306" stroke="#e08a1e" stroke-width="1.6"/>
+    <rect x="538" y="292" width="92" height="20" fill="#ffffff"/>
+    <text x="584" y="306" fill="#666666" font-size="12" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle" font-style="italic">not reached</text>
+    <circle cx="448" cy="360" r="11" fill="#ffffff" stroke="#e08a1e" stroke-width="1.5"/>
+    <path d="M 444,356 L 452,364 M 452,356 L 444,364" stroke="#e08a1e" stroke-width="1.6"/>
+    <rect x="538" y="350" width="92" height="20" fill="#ffffff"/>
+    <text x="584" y="364" fill="#666666" font-size="12" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle" font-style="italic">not reached</text>
+</svg>

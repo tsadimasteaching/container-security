@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 800 452" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="user-ns-title user-ns-desc" id="user-ns-root">
+    <title id="user-ns-title">User namespace UID mapping</title>
+    <desc id="user-ns-desc">Top: unshare --user --map-root-user maps one ID, so the process is root inside and user 1000 on the host, and the host's files stay out of reach. Bottom: a container maps a range from /etc/subuid: UID 0 inside is 1000 on the host, UIDs 1 to 65536 are 100000 to 165535, and the host's root is not mapped at all.</desc>
+    <defs>
+      <style>#user-ns-root { font-family: 'Inter', 'Lato', system-ui, sans-serif; color: #1e1e1e; }
+      #user-ns-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#user-ns-root .diagram-container { overflow-x: visible; }
+}</style><marker id="user-ns-user-ns-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#555555"/></marker><marker id="user-ns-user-ns-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6db5"/></marker><marker id="user-ns-user-ns-arrow-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e08a1e"/></marker></defs>
+    <rect width="100%" height="100%" fill="#ffffff"/>
+    <rect x="16" y="48" width="768" height="132" rx="8" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1" fill-opacity="0.02" stroke-opacity="0.18"/>
+    <rect x="28" y="40" width="180" height="16" fill="#ffffff"/>
+    <text x="34" y="52" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">ONE ID MAPPED: UNSHARE</text>
+    <rect x="16" y="216" width="768" height="220" rx="8" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1" fill-opacity="0.02" stroke-opacity="0.18"/>
+    <rect x="28" y="208" width="218" height="16" fill="#ffffff"/>
+    <text x="34" y="220" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">A RANGE OF IDS: A CONTAINER</text>
+    <path d="M 300,98 H 478" fill="none" stroke="#e08a1e" stroke-width="1.5" marker-end="url(#user-ns-user-ns-arrow-orange)"/>
+    <rect x="318" y="76" width="142" height="18" rx="2" fill="#ffffff"/>
+    <text x="389" y="90" fill="#9a5a0e" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">uid_map: 0 1000 1</text>
+    <path d="M 300,320 H 478" fill="none" stroke="#e08a1e" stroke-width="1.5" marker-end="url(#user-ns-user-ns-arrow-orange)"/>
+    <path d="M 300,390 H 478" fill="none" stroke="#e08a1e" stroke-width="1.5" marker-end="url(#user-ns-user-ns-arrow-orange)"/>
+    <rect x="353" y="298" width="71" height="18" rx="2" fill="#ffffff"/>
+    <text x="389" y="312" fill="#9a5a0e" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">0 → 1000</text>
+    <rect x="326" y="368" width="126" height="18" rx="2" fill="#ffffff"/>
+    <text x="389" y="382" fill="#9a5a0e" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">1 → 100000, ...</text>
+    <text x="40" y="28" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">INSIDE THE USER NAMESPACE</text>
+    <text x="480" y="28" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">ON THE HOST</text>
+    <rect x="40" y="72" width="260" height="52" rx="6" fill="#ffffff"/>
+    <rect x="40" y="72" width="260" height="52" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="170.0" y="96.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">uid=0(root)</text>
+    <text x="170.0" y="114.0" fill="#1f4e8c" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">what id prints inside</text>
+    <rect x="480" y="72" width="280" height="52" rx="6" fill="#ffffff"/>
+    <rect x="480" y="72" width="280" height="52" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="620.0" y="96.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">uid=1000(rg)</text>
+    <text x="620.0" y="114.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">what the host sees</text>
+    <text x="400" y="158" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle" font-style="italic">touch /etc/test → Permission denied: the host's files still belong to its root</text>
+    <rect x="480" y="240" width="280" height="40" rx="6" fill="#ffffff"/>
+    <rect x="480" y="240" width="280" height="40" rx="6" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.2" stroke-dasharray="4,3" fill-opacity="0.02" stroke-opacity="0.35"/>
+    <text x="620.0" y="258.0" fill="#555555" font-size="14" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">UID 0 · the host's root</text>
+    <text x="620.0" y="276.0" fill="#666666" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">not mapped: unreachable</text>
+    <rect x="40" y="296" width="260" height="48" rx="6" fill="#ffffff"/>
+    <rect x="40" y="296" width="260" height="48" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="170.0" y="318.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">UID 0</text>
+    <text x="170.0" y="336.0" fill="#1f4e8c" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">root in the container</text>
+    <rect x="480" y="296" width="280" height="48" rx="6" fill="#ffffff"/>
+    <rect x="480" y="296" width="280" height="48" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="620.0" y="318.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">UID 1000</text>
+    <text x="620.0" y="336.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">the user who runs it</text>
+    <rect x="40" y="364" width="260" height="52" rx="6" fill="#ffffff"/>
+    <rect x="40" y="364" width="260" height="52" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="170.0" y="388.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">UIDs 1–65536</text>
+    <text x="170.0" y="406.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">postgres, nginx, nobody, ...</text>
+    <rect x="480" y="364" width="280" height="52" rx="6" fill="#ffffff"/>
+    <rect x="480" y="364" width="280" height="52" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="620.0" y="388.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">UIDs 100000–165535</text>
+    <text x="620.0" y="406.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">from /etc/subuid</text>
+</svg>

@@ -26,7 +26,7 @@ for Efrei MSc students
     * [Run a vulnerable container](#run-a-vulnerable-container)
     * [Simulate privilege escalation with host mounts](#simulate-privilege-escalation-with-host-mounts)
     * [Docker socket attack](#docker-socket-attack)
-    * [Lab: Attacker's Mindset with amicontained](#lab-attackers-mindset-with-amicontained)
+    * [Lab: Attacker's Mindset with whoami-container](#lab-attackers-mindset-with-whoami-container)
 * [Part 3: Runtime Hardening](#part-3-runtime-hardening)
     * [Capabilities](#capabilities)
     * [Seccomp](#seccomp)
@@ -73,7 +73,6 @@ To follow the exercises in this guide, ensure you have the following setup:
     curl -fOL "https://github.com/wagoodman/dive/releases/download/v${DIVE_VERSION}/dive_${DIVE_VERSION}_linux_amd64.deb"
     sudo apt install ./dive_${DIVE_VERSION}_linux_amd64.deb
     ```
-    * `amicontained`: [GitHub](https://github.com/genuinetools/amicontained)
 * **Environment:** VirtualBox with Ubuntu Server (LTS 24.04.2), 4GB RAM, 2 CPUs.
 
 
@@ -548,33 +547,75 @@ exit
 
 > **Takeaway:** Never mount the Docker socket into a container unless absolutely necessary. If you must (e.g., for CI/CD), use read-only mounts (`-v /var/run/docker.sock:/var/run/docker.sock:ro`) and restrict the container's capabilities. Better alternatives include using Docker's TCP API with TLS mutual authentication, or tools like [Sysbox](https://github.com/nestybox/sysbox) that provide Docker-in-Docker without socket access.
 
-### Lab: Attacker's Mindset with amicontained
+### Lab: Attacker's Mindset with whoami-container
 
-`amicontained` is a tool that shows you the runtime security configuration of a container from the inside -- capabilities, namespaces, seccomp status, and more.
+An attacker who gets a shell in a container first asks: *which capabilities do I have, is seccomp on, am I really root, can I write to the filesystem?* The kernel answers all of this in `/proc/self`, so no special tool is needed. We build a small image with a script that prints the answers.
 
-#### Step 1: Run in a default container
+> **Note:** Older material uses `amicontained` for this, but it has not been updated since 2020.
+
+#### Step 1: Build the image
 
 ```bash
-docker run --rm jess/amicontained amicontained
+mkdir whoami-container && cd whoami-container
+
+cat > whoami-container.sh << 'EOF'
+#!/bin/sh
+# whoami-container.sh: what may this process do?
+# Every answer comes from the kernel.
+status=/proc/self/status
+bnd=$(awk '/^CapBnd/ {print $2}' $status)
+caps=$(capsh --decode="$bnd" | cut -d= -f2)
+mode=$(awk '/^Seccomp:/ {print $2}' $status)
+case $mode in
+  2) seccomp=filtering ;;
+  1) seccomp=strict ;;
+  *) seccomp=disabled ;;
+esac
+aa=$(cat /proc/self/attr/apparmor/current 2>/dev/null ||
+     cat /proc/self/attr/current 2>/dev/null || echo n/a)
+echo "user:          $(id -u):$(id -g)"
+echo "capabilities:  $(echo "$caps" | tr ',' '\n' | grep -c .) ($caps)"
+echo "seccomp:       $seccomp"
+echo "no_new_privs:  $(awk '/^NoNewPrivs/ {print $2}' $status)"
+echo "apparmor:      $aa"
+echo "user ns map:   $(cat /proc/self/uid_map | tr -s ' ')"
+echo "root fs:       $(touch /x 2>/dev/null && echo writable || echo read-only)"
+EOF
+
+cat > Dockerfile << 'EOF'
+FROM alpine:3.25
+RUN apk add --no-cache libcap          # for capsh
+COPY whoami-container.sh /usr/local/bin/whoami-container
+CMD ["whoami-container"]
+EOF
+
+chmod +x whoami-container.sh
+docker build -t whoami-container .
+```
+
+#### Step 2: Run in a default container
+
+```bash
+docker run --rm whoami-container
 ```
 
 Observe the output:
 - Which capabilities are granted?
 - Is seccomp filtering active?
-- Which namespaces are enabled?
+- Are you root? Is it the host's root (look at the user namespace map)?
 
-#### Step 2: Run in a privileged container
+#### Step 3: Run in a privileged container
 
 ```bash
-docker run --rm --privileged jess/amicontained amicontained
+docker run --rm --privileged whoami-container
 ```
 
-Compare with Step 1:
+Compare with Step 2:
 - Notice that **all capabilities** are now granted
 - Seccomp is **disabled**
-- Additional devices and host resources are accessible
+- AppArmor is **unconfined**
 
-#### Step 3: Run in a hardened container
+#### Step 4: Run in a hardened container
 
 ```bash
 docker run --rm \
@@ -583,24 +624,32 @@ docker run --rm \
   --security-opt=no-new-privileges \
   --read-only \
   --user 1000:1000 \
-  jess/amicontained amicontained
+  whoami-container
 ```
 
-Compare with Steps 1 and 2:
+Compare with Steps 2 and 3:
 - Only `NET_BIND_SERVICE` capability remains
 - Seccomp is **active**
-- `no-new-privileges` prevents privilege escalation
+- `no_new_privs` is 1: privilege escalation through setuid binaries is blocked
+- The root filesystem is read-only
 
-#### Step 4: Compare side by side
+#### Step 5: Compare side by side
 
 Create a simple comparison table from your observations:
 
 | Feature | Default | Privileged | Hardened |
 |---|---|---|---|
-| Capabilities | ~14 default | ALL (40+) | 1 (NET_BIND_SERVICE) |
-| Seccomp | Enabled (default profile) | Disabled | Enabled (default profile) |
-| no-new-privileges | No | No | Yes |
-| Namespaces | pid, net, mnt, uts, ipc | pid, net, mnt, uts, ipc | pid, net, mnt, uts, ipc |
+| User | `0:0` (root) | `0:0` (root) | `1000:1000` |
+| Capabilities (bounding set) | 14 (Docker default set) | ALL (41) | 1 (`cap_net_bind_service`) |
+| Seccomp | filtering (default profile) | disabled | filtering (default profile) |
+| no_new_privs | 0 | 0 | 1 |
+| AppArmor | `docker-default (enforce)` | unconfined | `docker-default (enforce)` |
+| User namespace map | `0 0 4294967295` | the same | the same |
+| Root filesystem | writable | writable | read-only |
+
+AppArmor shows `n/a` on hosts without AppArmor. The map `0 0 4294967295` means that UID 0 in the container *is* UID 0 on the host; Part 6 (Sandboxing) changes that. The script counts the **bounding** set, the most the process could ever get. In the hardened container the process runs as UID 1000, so its **effective** set is empty.
+
+> **Going further:** a maintained tool for the attacker's view is [CDK](https://github.com/cdk-team/CDK): `cdk evaluate` inside a container lists capabilities, mounts, the Docker socket, service-account tokens and known escape paths. CDK also contains working exploits, so run it only in your lab VM.
 
 > **Takeaway:** A default container is not secure. A privileged container is wide open. Always harden your containers by dropping capabilities and enabling security options.
 
@@ -1605,7 +1654,7 @@ Docker Bench for Security is an official script from Docker that checks your hos
 ```bash
 git clone https://github.com/docker/docker-bench-security.git
 cd docker-bench-security
-docker-compose run --rm docker-bench-security
+docker compose run --rm docker-bench-security
 ```
 
 > **Note:** The pre-built `docker/docker-bench-security` image is out-of-date; cloning and building locally is the recommended approach.
@@ -1635,7 +1684,7 @@ Start an insecure container, then re-run the benchmark:
 
 ```bash
 docker run -d --name insecure --privileged debian sleep 300
-docker-compose run --rm docker-bench-security
+docker compose run --rm docker-bench-security
 ```
 
 Look for warnings in **Section 5** about the `insecure` container — it will flag the `--privileged` flag, missing resource limits, and more.

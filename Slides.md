@@ -477,7 +477,7 @@ You can also prevent it from being used with the `--no-new-privileges` flag on a
 <!-- _class: medium -->
 # Linux Capabilities: Overview
 
-![h:300](./img/linux-cap.png)
+![h:300](./img/linux-cap.svg)
 
 - In traditional Linux systems, the root user (UID 0) has all privileges. However, this "all-or-nothing" model can be risky.
 - **Linux Capabilities** break down root's powers into distinct units, allowing processes to get only the privileges they actually need -- improving security.
@@ -667,7 +667,7 @@ If a user ID has no mapping inside the namespace, system calls return the value 
 
 # User namespace
 
-![](./img/user-ns.png)
+![h:500](./img/user-ns.svg)
 
 ---
 
@@ -977,7 +977,7 @@ Since containers share a kernel with the host, running Linux containers directly
 
 # Attack surface
 
-![h:560](./img/surface.png)
+![h:560](./img/surface.svg)
 
 ---
 
@@ -1176,37 +1176,35 @@ cat /etc/shadow
 
 <!-- _class: small -->
 
-# Lab: Attacker's Mindset with amicontained
+# Lab: Attacker's Mindset with whoami-container
 
-**amicontained** reveals what capabilities, syscalls, and security features are available inside a container -- see the world through an attacker's eyes.
+**whoami-container** is a small script that reads `/proc/self` and prints what the container may do -- see the world through an attacker's eyes. No special tool needed: the kernel answers everything.
 
 ```bash
+docker build -t whoami-container .     # script + Dockerfile: see Lab.md
+
 # Default container -- see what's exposed
-docker run --rm jess/amicontained amicontained
+docker run --rm whoami-container
 
 # Privileged container -- everything is open
-docker run --rm --privileged jess/amicontained amicontained
+docker run --rm --privileged whoami-container
 
 # Hardened container -- minimal attack surface
-docker run --rm --cap-drop=ALL --security-opt=no-new-privileges \
-  --security-opt seccomp=default.json \
-  jess/amicontained amicontained
+docker run --rm --cap-drop=ALL --cap-add=NET_BIND_SERVICE \
+  --security-opt=no-new-privileges --read-only --user 1000:1000 \
+  whoami-container
 ```
 
-Compare the output across all three: capabilities, seccomp status, namespaces, and blocked syscalls.
+Compare: user, capabilities (14 / 41 / 1), seccomp, no_new_privs, AppArmor, user namespace map, read-only root fs.
 
 ---
 
 <!-- _class: small -->
 # Container security spans the full lifecycle
 
-![h:400](./img/lifecycle.png)
+![h:420](./img/lifecycle.svg)
 
-**Build Phase** - risks: Malicious Images, Vulnerabilities, Compliance Risks
-
-**Pipeline** - Image Analysis, Scan Registries, Enforce Compliance, Scan Malware, Validate Deployments
-
-**Run Phase** - Detect Drift and Threats, Monitor and Enforce Compliance, Detect and Stop Attacks, Block Vulnerabilities
+Every phase has its own risks, so every phase needs its own defences: no single tool covers the whole lifecycle.
 
 ---
 
@@ -1658,26 +1656,13 @@ By limiting the syscalls a process can use, you reduce the attack surface -- whi
 
 # Seccomp modes
 
-<div class="columns">
-<div class="col">
+**Disabled** - no seccomp filtering is applied. The process can make any system call.
 
-![w:480](./img/seccomp.png)
+**Strict Mode** - allows only `read()`, `write()`, `_exit()`, and `sigreturn()`; any other syscall kills the process.
 
-</div>
+**Filter Mode** (most common) - define fine-grained rules (via BPF -- Berkeley Packet Filter). Allow, deny, or trap specific syscalls. Docker's default profile uses this mode.
 
-<div class="col">
-
-
-**No Filtering** - no seccomp filtering is applied. The process can make any system call.
-
-**Strict Mode** - allows only `read()`, `write()`, `_exit()`, and `sigreturn()`
-
-**Filter Mode** (most common) - define fine-grained rules (via BPF -- Berkeley Packet Filter). Allow, deny, or trap specific syscalls.
-
-**Block All** - all system calls are blocked. Most restrictive mode.
-
-</div>
-</div>
+The kernel has only these two modes, shown as `Seccomp: 1` (strict) or `2` (filter) in `/proc/self/status`. "Block everything" is not a separate mode: it is a filter profile whose default action denies every syscall.
 
 ---
 
@@ -1700,6 +1685,16 @@ Both are kernel-level security features that restrict what a process can do, but
 | **Docker usage** | `--cap-drop=ALL --cap-add=...` | `--security-opt seccomp=profile.json` |
 
 > They are **complementary**: a process might have `CAP_NET_RAW` (capability to use raw sockets), but seccomp can still block the `socket()` syscall. Use both for defense in depth.
+
+---
+
+<!-- _class: small -->
+
+# One system call, two checks
+
+![h:440](./img/seccomp.svg)
+
+Seccomp checks first: a blocked syscall never reaches the capability check. A syscall that passes seccomp can still fail with `EPERM` if the process lacks the capability.
 
 ---
 
