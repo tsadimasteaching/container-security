@@ -21,7 +21,7 @@ This repository contains educational materials for the **Container Security** co
 | `Lab.md` | Comprehensive hands-on lab guide |
 | `vuln.Dockerfile` | Deliberately vulnerable Dockerfile for scanning exercises |
 | `no-rules.Dockerfile` | Unhardened Dockerfile for comparison |
-| `rules.Dockerfile` | Hardened Dockerfile with security best practices |
+| `secure.Dockerfile` | Hardened Dockerfile with security best practices |
 | `rootshell.c` | Demonstrates setuid privilege escalation |
 | `filefixer.c` | Demonstrates Linux capabilities (`CAP_CHOWN`) |
 | `docker-deny-write-etc` | AppArmor profile that denies writes to `/etc` |

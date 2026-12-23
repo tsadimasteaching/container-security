@@ -16,6 +16,7 @@ spec:
         values:
         - "/bash"
         - "/sh"
+        - "/dash"
         - "/zsh"
         - "/ash"
       matchNamespaces:

@@ -1,28 +1,19 @@
-
 #include <tunables/global>
 
-/usr/bin/docker-default {
-  # Include the default Docker AppArmor profile
-  # Customize this to block writing to /etc
-  # (Note: `docker-default` is Docker's default profile)
-  # You could also copy `/etc/apparmor.d/docker` and modify it
+# Deny writes below /etc, keep the main protections of docker-default.
+# Load:  sudo apparmor_parser -r -W /etc/apparmor.d/docker-deny-write-etc
+# Use:   docker run --security-opt apparmor=docker-deny-write-etc ...
+profile docker-deny-write-etc flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
 
-  # Allow everything by default
-  profile docker-deny-write-etc flags=(attach_disconnected) {
-    # Start with full permissions
-    # (We allow most actions but deny write to /etc)
+  file,               # allow file access in general...
+  network,
+  capability,
 
-    # Default allow
-    file,
-    network,
-    capability,
+  deny /etc/** w,     # ...but never writes below /etc
 
-    # Deny writing to /etc
-    deny /etc/** w,
-
-    # Required for Docker
-    mount,
-    signal,
-    ptrace,
-  }
+  # keep the protections of docker-default
+  deny @{PROC}/sys/kernel/** w,
+  deny /sys/[^f]*/** w,
+  deny mount,
 }

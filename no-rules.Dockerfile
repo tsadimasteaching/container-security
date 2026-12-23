@@ -29,6 +29,6 @@ USER appuser
 # Expose port for FastAPI
 EXPOSE 8000
 
-# Run FastAPI app using the Python interpreter from the virtual environment
-CMD ["/env/bin/python", "main.py"]
+# Run the FastAPI app (app/main.py) with uvicorn from the virtual environment
+CMD ["/env/bin/uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 

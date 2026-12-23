@@ -17,6 +17,6 @@ rm -f "dive_${DIVE_VERSION}_linux_amd64.deb"
 docker pull alpine
 docker pull debian
 docker pull jess/amicontained
-docker pull quay.io/cilium/tetragon:v1.3.0
+docker pull quay.io/cilium/tetragon:v1.8.0
 
 echo "All prerequisites installed successfully."

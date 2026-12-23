@@ -17,7 +17,7 @@ int main(int argc, char *argv[]) {
     	return 1;
 	}
 
-	printf("Ownership of '%s' changed to UID 1000 and GID 1000.\n", filename);
+	printf("Ownership of '%s' changed to UID 969 and GID 969.\n", filename);
 	return 0;
 }
 

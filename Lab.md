@@ -9,7 +9,7 @@
 for Efrei MSc students
 20/4/2026-24/4/2026
 
-**Latest version:** https://github.com/tsadimasteaching/efrei/blob/main/Lab.md
+**Latest version:** https://github.com/tsadimasteaching/container-security/blob/main/Lab.md
 
 ---
 
@@ -545,7 +545,7 @@ exit
 exit
 ```
 
-> **Takeaway:** Never mount the Docker socket into a container unless absolutely necessary. If you must (e.g., for CI/CD), use read-only mounts (`-v /var/run/docker.sock:/var/run/docker.sock:ro`) and restrict the container's capabilities. Better alternatives include using Docker's TCP API with TLS mutual authentication, or tools like [Sysbox](https://github.com/nestybox/sysbox) that provide Docker-in-Docker without socket access.
+> **Takeaway:** Never mount the Docker socket into a container unless absolutely necessary, and treat any container that has it as root on the host. A read-only mount (`:ro`) does **not** help: read-only applies to the socket file, not to the API calls made through it. If a tool needs the API, put a socket proxy in front of it that lets through only the calls it needs (e.g. `GET` requests for monitoring). Better alternatives include using Docker's TCP API with TLS mutual authentication, or tools like [Sysbox](https://github.com/nestybox/sysbox) that provide Docker-in-Docker without socket access.
 
 ### Lab: Attacker's Mindset with whoami-container
 
@@ -807,25 +807,24 @@ docker build -t apparmor-test -f apparmor.Dockerfile .
 
 **4. Create a restrictive AppArmor profile:**
 
-Save the following as `/etc/apparmor.d/docker-deny-write-etc`:
+Save the following as `/etc/apparmor.d/docker-deny-write-etc` (the file `docker-deny-write-etc` of this repository):
 
 ```
 #include <tunables/global>
 
-/usr/bin/docker-default {
-  profile docker-deny-write-etc flags=(attach_disconnected) {
-    file,
-    network,
-    capability,
+profile docker-deny-write-etc flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
 
-    # Deny writing to /etc
-    deny /etc/** w,
+  file,               # allow file access in general...
+  network,
+  capability,
 
-    # Required for Docker
-    mount,
-    signal,
-    ptrace,
-  }
+  deny /etc/** w,     # ...but never writes below /etc
+
+  # keep the protections of docker-default
+  deny @{PROC}/sys/kernel/** w,
+  deny /sys/[^f]*/** w,
+  deny mount,
 }
 ```
 
@@ -834,37 +833,35 @@ Save the following as `/etc/apparmor.d/docker-deny-write-etc`:
 | Line | Meaning |
 |---|---|
 | `#include <tunables/global>` | Includes global variable definitions (e.g., `@{HOME}`, `@{PROC}`). Standard boilerplate for all AppArmor profiles. |
-| `/usr/bin/docker-default {` | The **parent profile** — this attaches to the Docker default binary path. It acts as a container for the nested child profile. |
-| `profile docker-deny-write-etc` | Defines a **named child profile** called `docker-deny-write-etc`. This is the actual profile applied to the container. |
-| `flags=(attach_disconnected)` | Allows the profile to work on processes whose namespace path is disconnected from the initial namespace — **required for Docker containers** because they run in separate mount namespaces. Without this flag, AppArmor would refuse to confine the container. |
+| `profile docker-deny-write-etc` | Defines a profile named `docker-deny-write-etc`. This is the name you pass to Docker. |
+| `flags=(attach_disconnected,mediate_deleted)` | Needed for containers: their paths are in a different mount namespace from the host's, and files may be deleted while open. Without `attach_disconnected`, AppArmor would refuse to confine the container. |
+| `#include <abstractions/base>` | Common rules that almost every program needs (shared libraries, `/dev/null`, locale files, ...). |
 | `file,` | Grants **all file operations** by default (read, write, execute, create, delete). Specific `deny` rules below override this. |
 | `network,` | Allows **all network operations** (TCP, UDP, raw sockets, etc.). |
 | `capability,` | Allows **all Linux capabilities**. The container's capabilities are already restricted by Docker — AppArmor doesn't need to duplicate that. |
-| `deny /etc/** w,` | **Explicitly denies** write access to anything under `/etc/`. The `**` glob matches all files and subdirectories recursively. The `w` permission means write. `deny` rules always take precedence over allow rules — even though `file,` allows everything, this blocks `/etc/` writes. |
-| `mount,` | Allows mount operations — needed by Docker for setting up the container's filesystem (overlay mounts, `/proc`, `/dev`, etc.). |
-| `signal,` | Allows sending and receiving signals — needed for Docker to manage container processes (`SIGTERM`, `SIGKILL`, etc.). |
-| `ptrace,` | Allows process tracing — needed by Docker for process management and health checks. |
+| `deny /etc/** w,` | **Explicitly denies** write access to anything under `/etc/`. The `**` glob matches all files and subdirectories recursively. `deny` rules always take precedence over allow rules — even though `file,` allows everything, this blocks `/etc/` writes. |
+| `deny @{PROC}/sys/kernel/** w,` `deny /sys/[^f]*/** w,` | Keep two protections of Docker's default profile: no writes to kernel settings under `/proc/sys/kernel` and to `/sys` (except `/sys/fs`). |
+| `deny mount,` | The container may not mount filesystems. Docker sets up the container's mounts **before** the profile applies, so the container does not need `mount`. |
 
 > **Key concept:** AppArmor uses a **default-deny with explicit allows** or **default-allow with explicit denies** model. This profile uses the latter — it allows everything (`file, network, capability`) and then specifically denies writing to `/etc/`. The `deny` keyword is special: it **always wins** over allow rules and cannot be overridden.
 
-You can download it:
+Copy it from this repository:
 ```bash
-wget https://raw.githubusercontent.com/tsadimasteaching/efrei/refs/heads/main/docker-deny-write-etc
 sudo cp docker-deny-write-etc /etc/apparmor.d/
 ```
 
 **5. Load and test the profile:**
 
 ```bash
-sudo mount -t securityfs securityfs /sys/kernel/security
-sudo apparmor_parser -r /etc/apparmor.d/docker-deny-write-etc
-sudo apparmor_status
+sudo mount -t securityfs securityfs /sys/kernel/security   # only if it is not mounted yet
+sudo apparmor_parser -r -W /etc/apparmor.d/docker-deny-write-etc
+sudo aa-status | grep docker-deny
 ```
 
 **6. Run the container with AppArmor enforcement:**
 
 ```bash
-docker run --rm -it --security-opt apparmor:/usr/bin/docker-default//docker-deny-write-etc apparmor-test
+docker run --rm --security-opt apparmor=docker-deny-write-etc apparmor-test
 ```
 
 The write to `/etc/testfile` will be **denied** by AppArmor.
@@ -1091,10 +1088,10 @@ grype myalpine
 
 ### Build and scan a deliberately vulnerable image
 
-Download the vulnerable Dockerfile:
+The vulnerable Dockerfile is `vuln.Dockerfile` in this repository:
 
 ```bash
-wget https://raw.githubusercontent.com/tsadimasteaching/efrei/refs/heads/main/vuln.Dockerfile
+cd container-security
 ```
 
 This image intentionally includes: running as root, SUID binaries, hardcoded secrets, and a demo attacker user.
@@ -1106,32 +1103,39 @@ docker build -t insecure-image -f vuln.Dockerfile .
 **Scan with Trivy (vulnerabilities, misconfigurations, and secrets):**
 
 ```bash
-trivy image --security-checks vuln,config,secret insecure-image
+trivy image --scanners vuln,secret \
+  --image-config-scanners misconfig,secret insecure-image
 ```
+
+`--scanners` looks at the files of the image; `--image-config-scanners` looks at its configuration (user, environment variables, ...), which is where a secret in `ENV` shows up.
 
 ### Apply security rules to a real application
 
-Clone the FastAPI application:
+Clone the FastAPI application next to this repository, and copy the two Dockerfiles into it:
 
 ```bash
+cd ..
 git clone https://github.com/tsadimasteaching/fastapi-intro.git
+cp container-security/no-rules.Dockerfile container-security/secure.Dockerfile fastapi-intro/
 cd fastapi-intro
 ```
 
 **Build and scan the unhardened image:**
 
 ```bash
-docker build -f no-rules.Dockerfile -t fastapi.Dockerfile .
-trivy image --security-checks vuln,config,secret no-rules
-# or you can get the count of findings for each category
-trivy image --scanners vuln,config,secret --format json no-rules | \
+docker build -f no-rules.Dockerfile -t fastapi-no-rules .
+trivy image --scanners vuln,secret \
+  --image-config-scanners misconfig,secret fastapi-no-rules
+# or you can get the count of findings for each severity
+trivy image --scanners vuln,secret --image-config-scanners misconfig,secret \
+  --format json fastapi-no-rules | \
 jq '.Results[]? | .Vulnerabilities[]?, .Misconfigurations[]?, .Secrets[]? | .Severity' | \
 sort | uniq -c
 ```
 
 **Apply the full set of security rules:**
 
-1. Use minimal base images (Alpine)
+1. Use minimal base images
 2. Pin image versions
 3. Run as non-root user
 4. Use multi-stage builds
@@ -1143,24 +1147,31 @@ sort | uniq -c
 
 **Build and scan the hardened image:**
 
-Download the improved Dockerfile:
+`secure.Dockerfile` uses:
+- Multi-stage build: dependencies are installed into a virtual environment in a builder stage
+- `python:3.12-slim` as base for both stages (it matches the pinned dependencies of `requirements.txt`)
+- A non-root user with a fixed UID (10001)
+- Application code owned by root and not writable by the user that runs it
+- No secret in the image: `API_KEY` is given at run time
+
+Add a `.dockerignore`, then build and scan:
 
 ```bash
-wget https://raw.githubusercontent.com/tsadimasteaching/fastapi-intro/refs/heads/main/fastapi-improved-updated.Dockerfile
+printf '.git\n.env\n*.Dockerfile\n' > .dockerignore
+docker build -f secure.Dockerfile -t fastapi-secure .
+trivy image --scanners vuln,secret \
+  --image-config-scanners misconfig,secret fastapi-secure
 ```
 
-This improved Dockerfile uses:
-- Multi-stage build (builder + final)
-- `python:3.11-alpine` as base
-- Non-root `appuser`
-- Minimal installed packages
+Rules 8 and 9 apply when the container runs:
 
 ```bash
-docker build -f fastapi-improved-updated.Dockerfile -t fastapi-secure .
-trivy image --security-checks vuln,config,secret fastapi-secure
+docker run --rm -d --name fastapi -p 8000:8000 \
+  --read-only --cap-drop ALL --security-opt no-new-privileges fastapi-secure
+curl -s localhost:8000/user ; docker rm -f fastapi
 ```
 
-**Compare the results** between `no-rules` and `fastapi-secure`.
+**Compare the results** between `fastapi-no-rules` and `fastapi-secure`.
 
 ### Inspect image layers with Dive
 
@@ -1181,7 +1192,7 @@ This exercise demonstrates that deleting a file in a later Dockerfile layer does
 
 ```bash
 cat > secret-leak.Dockerfile << 'EOF'
-FROM alpine:3.20
+FROM alpine:3.25
 
 # Layer 1: create a secret file
 RUN echo "DB_PASSWORD=SuperSecret123!" > /tmp/credentials.txt
@@ -1343,7 +1354,7 @@ sudo docker run -d --name tetragon --rm \
   -v /sys/kernel/tracing:/sys/kernel/tracing:rw \
   -v /sys/kernel/debug:/sys/kernel/debug:rw \
   -v /sys/fs/bpf:/sys/fs/bpf:rw \
-  quay.io/cilium/tetragon:v1.6.0 
+  quay.io/cilium/tetragon:v1.8.0 
 ```
 
 **2. Observe events in real time:**
@@ -1432,7 +1443,7 @@ sudo docker run -d --name tetragon --rm \
   -v /sys/kernel/debug:/sys/kernel/debug:rw \
   -v /sys/fs/bpf:/sys/fs/bpf:rw \
   -v $(pwd)/write-etc-policy.yaml:/etc/tetragon/tetragon.tp.d/write-etc-policy.yaml:ro \
-  quay.io/cilium/tetragon:v1.6.0
+  quay.io/cilium/tetragon:v1.8.0
 ```
 
 **3. Watch for events and trigger:**
@@ -1481,6 +1492,7 @@ spec:
         values:
         - "/bash"
         - "/sh"
+        - "/dash"
         - "/zsh"
         - "/ash"
       matchNamespaces:
@@ -1499,7 +1511,7 @@ EOF
 |---|---|
 | `call: "security_bprm_check"` | LSM hook called when a binary is about to execute |
 | `args[0].type: "linux_binprm"` | Capture the binary path |
-| `matchArgs: Postfix` | Match binaries ending in `/bash`, `/sh`, `/zsh`, `/ash` |
+| `matchArgs: Postfix` | Match binaries ending in `/bash`, `/sh`, `/dash`, `/zsh`, `/ash` |
 | `matchNamespaces: Pid NotIn host_ns` | Only match processes in a **non-host** PID namespace (i.e., inside containers) |
 
 **2. Run Tetragon with the shell detection policy:**
@@ -1514,7 +1526,7 @@ sudo docker run -d --name tetragon --rm \
   -v /sys/kernel/debug:/sys/kernel/debug:rw \
   -v /sys/fs/bpf:/sys/fs/bpf:rw \
   -v $(pwd)/container-shell-detect-policy.yaml:/etc/tetragon/tetragon.tp.d/container-shell-detect-policy.yaml \
-  quay.io/cilium/tetragon:v1.6.0
+  quay.io/cilium/tetragon:v1.8.0
 ```
 
 **3. Watch for events:**
@@ -1525,13 +1537,16 @@ sudo docker exec tetragon tetra getevents -o compact
 
 **4. Trigger the alert:**
 
-In another terminal:
+In another terminal (Debian, whose `sh` is `dash`):
 
 ```bash
-docker run --rm -it alpine sh
+docker run --rm debian sh -c 'echo hi'
+docker run --rm debian bash -c 'echo hi'
 ```
 
-Tetragon will show the shell execution event from inside the container's PID namespace.
+Tetragon will show one event for each shell, from inside the container's PID namespace.
+
+> **Why `/dash`, and why not Alpine?** The hook sees the **file** that is executed, after symbolic links are followed. On Debian `/bin/sh` is a link to `dash`, so without `/dash` the policy misses it. On Alpine `/bin/sh` is a link to `/bin/busybox`, like most other commands, so `docker run --rm alpine sh` goes unnoticed by this policy. The next exercise, which reports every program executed in a container, catches it.
 
 **5. Stop Tetragon:**
 
@@ -1586,7 +1601,7 @@ sudo docker run -d --name tetragon --rm \
   -v /sys/kernel/debug:/sys/kernel/debug:rw \
   -v /sys/fs/bpf:/sys/fs/bpf:rw \
   -v $(pwd)/detect-exec-policy.yaml:/etc/tetragon/tetragon.tp.d/detect-exec-policy.yaml \
-  quay.io/cilium/tetragon:v1.6.0
+  quay.io/cilium/tetragon:v1.8.0
 ```
 
 **3. Watch events and replay the Part 2 attack:**
@@ -1633,7 +1648,7 @@ sudo docker run -d --name tetragon --rm \
   -v /sys/kernel/tracing:/sys/kernel/tracing:rw \
   -v /sys/kernel/debug:/sys/kernel/debug:rw \
   -v /sys/fs/bpf:/sys/fs/bpf:rw \
-  quay.io/cilium/tetragon:v1.6.0
+  quay.io/cilium/tetragon:v1.8.0
 
 sudo docker exec tetragon tetra getevents -o compact
 ```
