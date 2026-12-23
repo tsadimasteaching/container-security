@@ -102,15 +102,7 @@ style: |
 <!-- _class: small -->
 
 # Virtualization: Resource Sharing
-
-<div class="columns">
-<div class="col">
-
-![w:560](./img/cpu-time-slicing.svg)
-
-</div>
-<div class="col">
-
+![h:250](./img/cpu-time-slicing.svg)
 Resource virtualization
 
 Pretend that we have many CPUs
@@ -118,30 +110,16 @@ Pretend that we have many CPUs
 - A single CPU is time-sliced across multiple threads (T1, T2, T3)
 - Each thread believes it has its own dedicated processor
 
-</div>
-</div>
-
 ---
 
 <!-- _class: small -->
 
 # Virtualization: Virtual Machines
-
-<div class="columns">
-<div class="col">
-
-![w:560](./img/hypervisor-types.svg)
-
-</div>
-<div class="col">
-
+![h:300](./img/hypervisor-types.svg)
 It is the process of creating a virtual representation of something based on software, such as a virtual application, server, storage or network
 
 - Each VM runs its own OS on top of a **Virtualization layer (Hypervisor)**
 - All running on a **Physical server**
-
-</div>
-</div>
 
 ---
 
@@ -154,7 +132,7 @@ It is the process of creating a virtual representation of something based on sof
 ---
 # Virtualization: containers inside VMs
 
-![h:480](./img/containers-inside-vms.svg)
+![h:400](./img/containers-inside-vms.svg)
 
 In the cloud the two are combined: containers run inside VMs, which isolate customers from each other.
 
@@ -234,19 +212,10 @@ Detect which one is used in kubernetes: `kubectl get nodes -o wide`
 
 
 ---
-<!-- _class: small -->
-
+<!-- _class: xsmall -->
 
 # runc
-
-<div class="columns">
-<div class="col">
-
-![w:560](./img/runc-steps.svg)
-
-</div>
-<div class="col">
-
+![h:290](./img/runc-steps.svg)
 **runc** is an OCI-compatible container runtime. It implements the OCI specification and runs the container processes.
 
 runc is sometimes called the "reference implementation" of OCI.
@@ -254,9 +223,6 @@ runc is sometimes called the "reference implementation" of OCI.
 **runc** provides all of the low-level functionality for containers, interacting with existing low-level Linux features, like **namespaces** and **control groups**. It uses these features to create and run container processes.
 
 runc is a tool for running containers on Linux. On Windows, the equivalent is Microsoft's Host Compute Service (HCS) with **runhcs**.
-
-</div>
-</div>
 
 ---
 <!-- _class: small -->
@@ -549,6 +515,8 @@ Instead of giving full root via setuid, grant only the specific capability neede
 ---
 
 
+<!-- _class: small -->
+
 # Linux Capabilities in containers
 
 By default, containers may run as root but with reduced capabilities, making them safer than full root access.
@@ -624,6 +592,8 @@ At a high level, they allow fine-grain partitioning of global operating system r
 
 ---
 
+<!-- _class: small -->
+
 # Namespaces
 
 - **user** namespace - its own set of user IDs and group IDs. Root inside != root outside
@@ -668,44 +638,20 @@ If a user ID has no mapping inside the namespace, system calls return the value 
 
 ---
 
-<!-- _class: small -->
+<!-- _class: xsmall -->
 
 # Process namespaces
-
-<div class="columns">
-<div class="col">
-
-![w:560](./img/pid-namespace.svg)
-
-</div>
-
-<div class="col">
-
-
+![h:290](./img/pid-namespace.svg)
 - Isolates process IDs
 - Processes in one namespace can't see or affect processes in another. Each container can have its own process tree, starting from PID 1.
 
 **PID namespace isolation**: processes in the child namespace have no way of knowing of the parent process's existence. However, processes in the parent namespace have a complete view of processes in the child namespace.
 
-</div>
-</div>
-
 ---
 
-<!-- _class: small -->
+<!-- _class: xsmall -->
 # Network namespaces
-
-
-<div class="columns">
-<div class="col">
-
-![w:520](./img/bridge-networking.svg)
-
-</div>
-
-<div class="col">
-
-
+![h:290](./img/bridge-networking.svg)
 - Isolates network resources like interfaces, IP addresses, ports, and routing tables
 - Containers can have separate network stacks
 
@@ -717,25 +663,12 @@ sudo unshare --net /bin/bash
 ip a
 ```
 
-</div>
-</div>
-
 ---
 
-<!-- _class: small -->
+<!-- _class: xsmall -->
 
 # mount namespace
-
-<div class="columns">
-<div class="col">
-
-![w:560](./img/mount-namespace.svg)
-
-</div>
-
-<div class="col">
-
-
+![h:240](./img/mount-namespace.svg)
 - Isolates filesystem mount points
 - Each container can have its own view of the filesystem
 
@@ -749,9 +682,6 @@ findmnt /mnt   # visible here
 findmnt /mnt   # nothing: the mount exists
                # only in the new namespace
 ```
-
-</div>
-</div>  
 
 ---
 
@@ -782,19 +712,10 @@ The IPC namespace provides isolation for process communication mechanisms such a
 
 ---
 
-<!-- _class: medium -->
+<!-- _class: xsmall -->
 
 # cgroups
-
-<div class="columns">
-<div class="col">
-
-![w:560](./img/cgroup-tree.svg)
-
-</div>
-
-<div class="col">
-
+![h:280](./img/cgroup-tree.svg)
 A control group (cgroup) is a Linux kernel feature that limits, accounts for, and isolates the resource usage (CPU, memory, disk I/O, number of processes) of a collection of processes.
 
 Cgroups provide:
@@ -803,9 +724,6 @@ Cgroups provide:
 - **Prioritization** -- control resource usage compared to other cgroups
 - **Accounting** -- resource limits are monitored and reported
 - **Control** -- freeze or kill all processes in a cgroup at once
-
-</div>
-</div>
 
 ---
 
@@ -909,19 +827,8 @@ docker exec <container> cat /proc/1/mountinfo | grep overlay
 ---
 
 # Linux Containers
-
-<div class="columns">
-<div class="col">
-
-![w:560](./img/distros-one-kernel.svg)
-
-</div>
-
-<div class="col">
-
+![h:320](./img/distros-one-kernel.svg)
 What is different in each Linux distribution?
-</div>
-</div>
 
 ---
 
@@ -932,8 +839,6 @@ What is different in each Linux distribution?
 ![h:480](./img/docker-linux-windows.svg)
 
 
-
-> runhcs is a fork of runc
 
 ---
 
@@ -1408,12 +1313,12 @@ While both are essential for securing the build process, they serve very differe
 
 ---
 
-<!-- _class: small -->
+<!-- _class: xsmall -->
 # Secure Build Chain of Trust
 
 A modern secure build pipeline combines all the tools into a verifiable **chain of trust**:
 
-![h:320](./img/secure-build-chain.svg)
+![h:240](./img/secure-build-chain.svg)
 
 | Step | Tool | Purpose |
 |---|---|---|
@@ -1552,7 +1457,7 @@ https://slsa.dev
 
 ---
 
-<!-- _class: xsmall -->
+<!-- _class: xxsmall -->
 
 # SLSA: What Does Provenance Look Like?
 
@@ -1573,10 +1478,7 @@ A provenance attestation is a signed JSON document that records **who** built th
         "builderImage": "docker.io/library/golang:1.27"
       }
     },
-    "runDetails": {
-      "builder": { "id": "https://github.com/actions/runner/v2" },
-      "metadata": { "buildStartedOn": "2026-04-10T14:30:00Z" }
-    }
+    "runDetails": { "builder": { "id": "https://github.com/actions/runner/v2" } }
   }
 }
 ```
@@ -1620,6 +1522,9 @@ docker run --cap-drop=ALL --cap-add=NET_BIND_SERVICE --read-only mysecureimage
 
 Apply all runtime hardening in `compose.yaml` -- treat it as a security policy:
 
+<div class="columns">
+<div class="col">
+
 ```yaml
 services:
   web:
@@ -1643,6 +1548,9 @@ services:
           pids: 50
 ```
 
+</div>
+<div class="col">
+
 `nginxinc/nginx-unprivileged` (port 8080, non-root) needs no capabilities at all.
 
 | Setting | Default | Hardened |
@@ -1652,6 +1560,9 @@ services:
 | Memory | Unlimited | Capped |
 | PID limit | Unlimited | Capped |
 | Privilege escalation | Allowed | Blocked |
+
+</div>
+</div>
 
 ---
 
@@ -1878,10 +1789,10 @@ It checks every action before it happens and asks:
 **Execution order** -- each layer filters before the next:
 
 ```
-Process  →  Seccomp  →  AppArmor/SELinux  →  Kernel
-                                       eBPF observes (and can act) at any point
-           (syscall     (resource access      (observe +
-            filter)      policy)               enforce)
+Process  →  Seccomp  →  AppArmor/SELinux  →  Kernel does the work
+           (syscall     (resource access
+            filter)      policy)
+eBPF (Tetragon): observes, and can act, at almost any point
 ```
 
 | | **Seccomp** | **AppArmor** | **eBPF** |
