@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="396" viewBox="0 0 800 396" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="containers-inside-vms-title containers-inside-vms-desc" id="containers-inside-vms-root">
+    <title id="containers-inside-vms-title">Containers running inside VMs on a type 1 hypervisor</title>
+    <desc id="containers-inside-vms-desc">A type 1 hypervisor on the hardware runs three VMs: two run one app on their own guest OS, the third runs a Linux guest kernel with a container engine and two containers.</desc>
+    <defs>
+      <style>#containers-inside-vms-root { font-family: 'Inter', 'Lato', system-ui, sans-serif; color: #1e1e1e; }
+      #containers-inside-vms-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#containers-inside-vms-root .diagram-container { overflow-x: visible; }
+}</style><marker id="containers-inside-vms-containers-inside-vms-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#555555"/></marker><marker id="containers-inside-vms-containers-inside-vms-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6db5"/></marker><marker id="containers-inside-vms-containers-inside-vms-arrow-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e08a1e"/></marker></defs>
+    <rect width="100%" height="100%" fill="#ffffff"/>
+    <rect x="16" y="24" width="180" height="228" rx="8" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1" fill-opacity="0.02" stroke-opacity="0.18"/>
+    <rect x="28" y="16" width="43" height="16" fill="#ffffff"/>
+    <text x="34" y="28" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">VM 1</text>
+    <rect x="208" y="24" width="180" height="228" rx="8" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1" fill-opacity="0.02" stroke-opacity="0.18"/>
+    <rect x="220" y="16" width="43" height="16" fill="#ffffff"/>
+    <text x="226" y="28" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">VM 2</text>
+    <rect x="400" y="24" width="384" height="228" rx="8" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1" fill-opacity="0.02" stroke-opacity="0.18"/>
+    <rect x="412" y="16" width="43" height="16" fill="#ffffff"/>
+    <text x="418" y="28" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">VM 3</text>
+    <rect x="412" y="44" width="174" height="96" rx="8" fill="none" stroke="#9e9e9e" stroke-width="1"/>
+    <rect x="598" y="44" width="174" height="96" rx="8" fill="none" stroke="#9e9e9e" stroke-width="1"/>
+    <rect x="28" y="44" width="156" height="96" rx="6" fill="#ffffff"/>
+    <rect x="28" y="44" width="156" height="96" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="106.0" y="97.6" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">App</text>
+    <rect x="28" y="148" width="156" height="48" rx="6" fill="#ffffff"/>
+    <rect x="28" y="148" width="156" height="48" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="106.0" y="176.55" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">binaries / libraries</text>
+    <rect x="28" y="204" width="156" height="36" rx="6" fill="#ffffff"/>
+    <rect x="28" y="204" width="156" height="36" rx="6" fill="#fdecd5" stroke="#e08a1e" stroke-width="1.2"/>
+    <text x="106.0" y="227.6" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Guest OS</text>
+    <rect x="220" y="44" width="156" height="96" rx="6" fill="#ffffff"/>
+    <rect x="220" y="44" width="156" height="96" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="298.0" y="97.6" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">App</text>
+    <rect x="220" y="148" width="156" height="48" rx="6" fill="#ffffff"/>
+    <rect x="220" y="148" width="156" height="48" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="298.0" y="176.55" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">binaries / libraries</text>
+    <rect x="220" y="204" width="156" height="36" rx="6" fill="#ffffff"/>
+    <rect x="220" y="204" width="156" height="36" rx="6" fill="#fdecd5" stroke="#e08a1e" stroke-width="1.2"/>
+    <text x="298.0" y="227.6" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Guest OS</text>
+    <text x="499" y="60" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CONTAINER 3</text>
+    <rect x="420" y="66" width="158" height="32" rx="6" fill="#ffffff"/>
+    <rect x="420" y="66" width="158" height="32" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="499.0" y="86.9" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">App</text>
+    <rect x="420" y="104" width="158" height="28" rx="6" fill="#ffffff"/>
+    <rect x="420" y="104" width="158" height="28" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="499.0" y="122.55" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">binaries / libraries</text>
+    <text x="685" y="60" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CONTAINER 4</text>
+    <rect x="606" y="66" width="158" height="32" rx="6" fill="#ffffff"/>
+    <rect x="606" y="66" width="158" height="32" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="685.0" y="86.9" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">App</text>
+    <rect x="606" y="104" width="158" height="28" rx="6" fill="#ffffff"/>
+    <rect x="606" y="104" width="158" height="28" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="685.0" y="122.55" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">binaries / libraries</text>
+    <rect x="412" y="148" width="360" height="48" rx="6" fill="#ffffff"/>
+    <rect x="412" y="148" width="360" height="48" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="592.0" y="170.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Container engine</text>
+    <text x="592.0" y="188.0" fill="#1f4e8c" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">container virtualization</text>
+    <rect x="412" y="204" width="360" height="36" rx="6" fill="#ffffff"/>
+    <rect x="412" y="204" width="360" height="36" rx="6" fill="#fdecd5" stroke="#e08a1e" stroke-width="1.2"/>
+    <text x="592.0" y="227.6" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Linux kernel (guest)</text>
+    <rect x="16" y="264" width="768" height="48" rx="6" fill="#ffffff"/>
+    <rect x="16" y="264" width="768" height="48" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="400.0" y="286.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Hypervisor (type 1)</text>
+    <text x="400.0" y="304.0" fill="#1f4e8c" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">VM virtualization</text>
+    <rect x="16" y="324" width="768" height="56" rx="6" fill="#ffffff"/>
+    <rect x="16" y="324" width="768" height="56" rx="6" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="400.0" y="350.0" fill="#ffffff" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Hardware</text>
+    <text x="400.0" y="368.0" fill="#d0d0d0" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">CPU cores · memory · I/O devices: disk, network</text>
+</svg>

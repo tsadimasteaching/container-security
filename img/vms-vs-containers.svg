@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="vms-vs-containers-title vms-vs-containers-desc" id="vms-vs-containers-root">
+    <title id="vms-vs-containers-title">Virtual machines and containers</title>
+    <desc id="vms-vs-containers-desc">Two stacks side by side: VMs each with its own guest kernel on a hypervisor; containers sharing one Linux kernel through a container engine.</desc>
+    <defs>
+      <style>#vms-vs-containers-root { font-family: 'Inter', 'Lato', system-ui, sans-serif; color: #1e1e1e; }
+      #vms-vs-containers-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#vms-vs-containers-root .diagram-container { overflow-x: visible; }
+}</style><marker id="vms-vs-containers-vms-vs-containers-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#555555"/></marker><marker id="vms-vs-containers-vms-vs-containers-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6db5"/></marker><marker id="vms-vs-containers-vms-vs-containers-arrow-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e08a1e"/></marker></defs>
+    <rect width="100%" height="100%" fill="#ffffff"/>
+    <rect x="16" y="16" width="376" height="420" rx="8" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1" fill-opacity="0.02" stroke-opacity="0.18"/>
+    <rect x="28" y="8" width="134" height="16" fill="#ffffff"/>
+    <text x="34" y="20" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">VIRTUAL MACHINES</text>
+    <rect x="408" y="16" width="376" height="420" rx="8" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1" fill-opacity="0.02" stroke-opacity="0.18"/>
+    <rect x="420" y="8" width="88" height="16" fill="#ffffff"/>
+    <text x="426" y="20" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">CONTAINERS</text>
+    <rect x="88" y="84" width="72" height="160" rx="8" fill="none" stroke="#9e9e9e" stroke-width="1"/>
+    <rect x="168" y="84" width="72" height="160" rx="8" fill="none" stroke="#9e9e9e" stroke-width="1"/>
+    <rect x="248" y="84" width="72" height="160" rx="8" fill="none" stroke="#9e9e9e" stroke-width="1"/>
+    <rect x="480" y="128" width="72" height="116" rx="8" fill="none" stroke="#9e9e9e" stroke-width="1"/>
+    <rect x="560" y="128" width="72" height="116" rx="8" fill="none" stroke="#9e9e9e" stroke-width="1"/>
+    <rect x="640" y="128" width="72" height="116" rx="8" fill="none" stroke="#9e9e9e" stroke-width="1"/>
+    <line x1="16" y1="452" x2="784" y2="452" stroke="#1e1e1e" stroke-width="1" stroke-opacity="0.12"/>
+    <rect x="120" y="468" width="20" height="16" rx="3" fill="#fdecd5" stroke="#e08a1e" stroke-width="1.2"/>
+    <rect x="260" y="468" width="20" height="16" rx="3" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <rect x="480" y="468" width="20" height="16" rx="3" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <rect x="620" y="468" width="20" height="16" rx="3" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="204" y="46" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle" font-style="italic">one guest kernel per VM</text>
+    <rect x="24" y="372" width="360" height="48" rx="6" fill="#ffffff"/>
+    <rect x="24" y="372" width="360" height="48" rx="6" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="204.0" y="394.0" fill="#ffffff" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Hardware</text>
+    <text x="204.0" y="412.0" fill="#d0d0d0" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">CPU · RAM · disk · NIC</text>
+    <text x="596" y="46" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle" font-style="italic">one shared kernel</text>
+    <rect x="416" y="372" width="360" height="48" rx="6" fill="#ffffff"/>
+    <rect x="416" y="372" width="360" height="48" rx="6" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="596.0" y="394.0" fill="#ffffff" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Hardware</text>
+    <text x="596.0" y="412.0" fill="#d0d0d0" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">CPU · RAM · disk · NIC</text>
+    <text x="124" y="100" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">VM</text>
+    <rect x="94" y="108" width="60" height="34" rx="6" fill="#ffffff"/>
+    <rect x="94" y="108" width="60" height="34" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="124.0" y="129.9" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">App</text>
+    <rect x="94" y="148" width="60" height="28" rx="6" fill="#ffffff"/>
+    <rect x="94" y="148" width="60" height="28" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="124.0" y="166.55" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">libs</text>
+    <rect x="94" y="182" width="60" height="54" rx="6" fill="#ffffff"/>
+    <rect x="94" y="182" width="60" height="54" rx="6" fill="#fdecd5" stroke="#e08a1e" stroke-width="1.2"/>
+    <text x="124.0" y="207.0" fill="#1e1e1e" font-size="13" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">guest</text>
+    <text x="124.0" y="225.0" fill="#9a5a0e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">kernel</text>
+    <text x="204" y="100" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">VM</text>
+    <rect x="174" y="108" width="60" height="34" rx="6" fill="#ffffff"/>
+    <rect x="174" y="108" width="60" height="34" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="204.0" y="129.9" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">App</text>
+    <rect x="174" y="148" width="60" height="28" rx="6" fill="#ffffff"/>
+    <rect x="174" y="148" width="60" height="28" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="204.0" y="166.55" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">libs</text>
+    <rect x="174" y="182" width="60" height="54" rx="6" fill="#ffffff"/>
+    <rect x="174" y="182" width="60" height="54" rx="6" fill="#fdecd5" stroke="#e08a1e" stroke-width="1.2"/>
+    <text x="204.0" y="207.0" fill="#1e1e1e" font-size="13" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">guest</text>
+    <text x="204.0" y="225.0" fill="#9a5a0e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">kernel</text>
+    <text x="284" y="100" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">VM</text>
+    <rect x="254" y="108" width="60" height="34" rx="6" fill="#ffffff"/>
+    <rect x="254" y="108" width="60" height="34" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="284.0" y="129.9" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">App</text>
+    <rect x="254" y="148" width="60" height="28" rx="6" fill="#ffffff"/>
+    <rect x="254" y="148" width="60" height="28" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="284.0" y="166.55" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">libs</text>
+    <rect x="254" y="182" width="60" height="54" rx="6" fill="#ffffff"/>
+    <rect x="254" y="182" width="60" height="54" rx="6" fill="#fdecd5" stroke="#e08a1e" stroke-width="1.2"/>
+    <text x="284.0" y="207.0" fill="#1e1e1e" font-size="13" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">guest</text>
+    <text x="284.0" y="225.0" fill="#9a5a0e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">kernel</text>
+    <rect x="24" y="260" width="360" height="48" rx="6" fill="#ffffff"/>
+    <rect x="24" y="260" width="360" height="48" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="204.0" y="282.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Hypervisor</text>
+    <text x="204.0" y="300.0" fill="#1f4e8c" font-size="13" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">KVM, ESXi, Hyper-V, Xen</text>
+    <rect x="24" y="320" width="360" height="40" rx="6" fill="#ffffff"/>
+    <rect x="24" y="320" width="360" height="40" rx="6" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.2" stroke-dasharray="4,3" fill-opacity="0.02" stroke-opacity="0.35"/>
+    <text x="204.0" y="345.6" fill="#555555" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Host OS (type 2 only)</text>
+    <text x="516" y="144" fill="#555555" font-size="10" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CONTAINER</text>
+    <rect x="486" y="152" width="60" height="34" rx="6" fill="#ffffff"/>
+    <rect x="486" y="152" width="60" height="34" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="516.0" y="173.9" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">App</text>
+    <rect x="486" y="192" width="60" height="28" rx="6" fill="#ffffff"/>
+    <rect x="486" y="192" width="60" height="28" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="516.0" y="210.55" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">libs</text>
+    <text x="596" y="144" fill="#555555" font-size="10" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CONTAINER</text>
+    <rect x="566" y="152" width="60" height="34" rx="6" fill="#ffffff"/>
+    <rect x="566" y="152" width="60" height="34" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="596.0" y="173.9" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">App</text>
+    <rect x="566" y="192" width="60" height="28" rx="6" fill="#ffffff"/>
+    <rect x="566" y="192" width="60" height="28" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="596.0" y="210.55" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">libs</text>
+    <text x="676" y="144" fill="#555555" font-size="10" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CONTAINER</text>
+    <rect x="646" y="152" width="60" height="34" rx="6" fill="#ffffff"/>
+    <rect x="646" y="152" width="60" height="34" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="676.0" y="173.9" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">App</text>
+    <rect x="646" y="192" width="60" height="28" rx="6" fill="#ffffff"/>
+    <rect x="646" y="192" width="60" height="28" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="676.0" y="210.55" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">libs</text>
+    <rect x="416" y="260" width="360" height="48" rx="6" fill="#ffffff"/>
+    <rect x="416" y="260" width="360" height="48" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="596.0" y="282.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Container engine</text>
+    <text x="596.0" y="300.0" fill="#1f4e8c" font-size="13" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">Docker, Podman, containerd</text>
+    <rect x="416" y="320" width="360" height="40" rx="6" fill="#ffffff"/>
+    <rect x="416" y="320" width="360" height="40" rx="6" fill="#fdecd5" stroke="#e08a1e" stroke-width="1.2"/>
+    <text x="596.0" y="345.6" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">One shared Linux kernel</text>
+    <text x="16" y="480" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.14em">LEGEND</text>
+    <text x="148" y="481" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">kernel</text>
+    <text x="288" y="481" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">virtualization layer</text>
+    <text x="508" y="481" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">libraries</text>
+    <text x="648" y="481" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">hardware</text>
+</svg>

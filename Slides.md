@@ -149,29 +149,21 @@ It is the process of creating a virtual representation of something based on sof
 
 
 
-![h:500](./img/virt-types.png)
+![h:500](./img/vms-vs-containers.svg)
 
 ---
-# Virtualization via containers
+# Virtualization: containers inside VMs
 
+![h:480](./img/containers-inside-vms.svg)
 
-
-![h:550](./img/cnt-hyp1.png)
-
----
-
-# Virtualization via containers via vms
-
-
-
-![h:550](./img/cnt-hyp2.png)
+In the cloud the two are combined: containers run inside VMs, which isolate customers from each other.
 
 
 ---
 
 # Container Ecosystem
 
-![h:500](./img/ecosystem.png)
+![w:1100](./img/code-to-containers.svg)
 
 ---
 
@@ -198,7 +190,7 @@ It is the process of creating a virtual representation of something based on sof
 <div class="columns">
 <div class="col">
 
-![h:400](./img/cri.png)
+![h:400](./img/docker-kubernetes-together.svg)
 
 </div>
 <div class="col">
@@ -217,7 +209,7 @@ It is the process of creating a virtual representation of something based on sof
 
 # Docker projects
 
-![h:500](./img/docker-oci.png)
+![h:500](./img/docker-stack.svg)
 
 
 
@@ -289,12 +281,12 @@ runc is a tool for running containers on Linux. On Windows, the equivalent is Mi
 
 # Comparison
 
-| Task | Container Engine (docker,podman) | Container Runtime (containerd, runc) |
+| Task | Container Engine (docker, podman) | High-level Runtime (containerd, CRI-O) |
 |---|---|---|
 | Image Build | YES | NO |
 | Image management | YES | YES |
 | Container Lifecycle Management | YES | YES |
-| Container Orchestration | YES | NO |
+| Container Orchestration | LIMITED (Swarm, Compose) | NO |
 | Networking | YES | NO |
 | Volume Management | YES | LIMITED |
 | Logging | YES | LIMITED |
@@ -392,7 +384,7 @@ runc is a tool for running containers on Linux. On Windows, the equivalent is Mi
 
 <div class="col">
 
-![w:100%](./img/syscalls.png)
+![w:100%](./img/syscalls.svg)
 
 </div>
 
@@ -411,11 +403,11 @@ If an application wants to do something like access a file, communicate using a 
 <!-- _class: small -->
 # Linux System Calls
 
-There are some 300+ different system calls:
+There are about 380 different system calls on x86-64:
 
 - `read` - read data from a file
 - `write` - write data to a file
-- `open` - open a file for subsequent reading or writing
+- `openat` - open a file for subsequent reading or writing (modern libc calls `openat`, not `open`)
 - `execve` - run an executable program
 - `chown` - change the owner of a file
 - `fork` - create a new process
@@ -424,7 +416,7 @@ Example:
 ```bash
 strace -f -e trace=all cat /etc/passwd
 strace -c cat /etc/passwd
-ausyscall --dump  # see all system calls
+ausyscall --dump  # see all system calls (from the auditd package)
 ```
 
 ---
@@ -455,7 +447,7 @@ ls -l /usr/bin/passwd
 -rwsr-xr-x 1 root root 68208 /usr/bin/passwd
 ```
 
-**Setgid** - When used on a file, it executes with the privileges of the group of the user who owns it.
+**Setgid** - On a file: it runs with the privileges of the file's **group**, not the group of the user who runs it. On a directory: new files inherit the directory's group.
 
 **Sticky Bits** - When a directory has the sticky bit set, its files can be deleted or renamed only by the file owner, directory owner and the root user.
 ```bash
@@ -577,14 +569,17 @@ This drops all privileges, then only adds the ability to bind to low ports.
 The `capsh` command can run a particular process and restrict the set of available capabilities.
 
 ```bash
-$ capsh --print -- -c "/bin/ping -c 1 localhost"
-# ping works
+$ sudo -s                       # capsh needs root to drop capabilities
+# touch /tmp/f
+# chown nobody /tmp/f           # works: root has CAP_CHOWN
 
-$ capsh --drop=cap_net_raw --print -- -c "/bin/ping -c 1 localhost"
-# unable to raise CAP_SETPCAP for BSET changes: Operation not permitted
+# capsh --drop=cap_chown -- -c "chown root /tmp/f"
+chown: changing ownership of '/tmp/f': Operation not permitted
 ```
 
-If we drop the `CAP_NET_RAW` capabilities for ping, then the ping utility should no longer work.
+Without `CAP_CHOWN`, even root cannot change the owner of a file.
+
+> `ping` is no longer a good example: modern distributions let ordinary users send ICMP echo through ICMP sockets (`net.ipv4.ping_group_range`), so ping works without `CAP_NET_RAW`.
 
 ---
 
@@ -611,7 +606,7 @@ If we drop the `CAP_NET_RAW` capabilities for ping, then the ping utility should
 
 # Containers are based on
 
-![h:300](./img/ns-cgroups.png)
+![h:260](./img/process-namespaces-cgroups.svg)
 
 **Namespaces** - Isolate what a process sees - Separate hostname, PID space, network
 
@@ -623,7 +618,7 @@ If we drop the `CAP_NET_RAW` capabilities for ping, then the ping utility should
 
 # Namespaces
 
-Namespaces are a Linux kernel feature released in kernel version 2.6.24 in 2008. They provide **processes** with **their own system view**, thus **isolating** independent processes from each other. In other words, namespaces **define the set of resources that a process can use** (You cannot interact with something that you cannot see).
+Namespaces are a Linux kernel feature added step by step: the mount namespace in 2002 (kernel 2.4.19), PID and network namespaces in 2008 (2.6.24), user namespaces in 2013 (3.8), the cgroup namespace in 2016 and the time namespace in 2020. They provide **processes** with **their own system view**, thus **isolating** independent processes from each other. In other words, namespaces **define the set of resources that a process can use** (You cannot interact with something that you cannot see).
 
 At a high level, they allow fine-grain partitioning of global operating system resources such as mounting points, network stack and inter-process communication utilities. They are represented as files under the `/proc/<pid>/ns` directory.
 
@@ -635,8 +630,10 @@ At a high level, they allow fine-grain partitioning of global operating system r
 - **process ID** (PID) namespace - independent set of PIDs. First process is PID 1
 - **network** namespace - independent network stack: routing table, IP addresses, sockets, firewall
 - **mount** namespace - independent list of mount points
-- **IPC** namespace - its own IPC resources (POSIX message queues)
+- **IPC** namespace - its own IPC resources (System V IPC and POSIX message queues)
 - **UTS** namespace - different host and domain names
+- **cgroup** namespace - its own view of the cgroup tree
+- **time** namespace - its own boot and monotonic clocks
 
 ```bash
 unshare --user --pid --map-root-user --mount-proc --fork bash
@@ -657,7 +654,7 @@ $ id
 uid=1000(rg) gid=1000(rg) groups=1000(rg),963(docker),998(wheel)
 
 $ unshare -U /bin/bash
-[nobody@rg-norbloc ~]$ id
+[nobody@host ~]$ id
 uid=65534(nobody) gid=65534(nobody) groups=65534(nobody)
 ```
 
@@ -745,10 +742,12 @@ ip a
 Linux maintains a data structure for all the mountpoints of the system. With namespaces, this data structure can be cloned so that processes under different namespaces can change the mountpoints without affecting each other.
 
 ```bash
-sudo unshare --fork --pid /bin/bash
-ps   # still sees host processes
-sudo unshare --fork --pid --mount-proc /bin/bash
-ps   # only sees processes in this namespace
+sudo unshare --mount /bin/bash
+mount -t tmpfs tmpfs /mnt
+findmnt /mnt   # visible here
+# in another terminal on the host:
+findmnt /mnt   # nothing: the mount exists
+               # only in the new namespace
 ```
 
 </div>
@@ -796,14 +795,14 @@ The IPC namespace provides isolation for process communication mechanisms such a
 
 <div class="col">
 
-A control group (cgroup) is a Linux kernel feature that limits, accounts for, and isolates the resource usage (CPU, memory, disk I/O, network) of a collection of processes.
+A control group (cgroup) is a Linux kernel feature that limits, accounts for, and isolates the resource usage (CPU, memory, disk I/O, number of processes) of a collection of processes.
 
 Cgroups provide:
 
 - **Resource limits** -- limit how much of a resource a process can use
 - **Prioritization** -- control resource usage compared to other cgroups
 - **Accounting** -- resource limits are monitored and reported
-- **Control** -- change the status (frozen, stopped, restarted) of all processes in a cgroup
+- **Control** -- freeze or kill all processes in a cgroup at once
 
 </div>
 </div>
@@ -819,7 +818,7 @@ mount -l | grep cgroup
 
 Create a new cgroup:
 ```bash
-mkdir /sys/fs/cgroup/my_cgroup
+sudo mkdir /sys/fs/cgroup/my_cgroup
 ls /sys/fs/cgroup/my_cgroup
 echo "100M" | sudo tee /sys/fs/cgroup/my_cgroup/memory.max
 ```
@@ -846,7 +845,7 @@ stat -fc %T /sys/fs/cgroup/
 # cgroup2fs = v2, tmpfs = v1
 ```
 
-> cgroups v2 is required for rootless containers and is the default in recent kernels (5.8+), Ubuntu 21.10+, Fedora 31+, Debian 11+.
+> cgroups v2 is the default in Ubuntu 21.10+, Fedora 31+ and Debian 11+ (a choice of the distribution and systemd, not of the kernel). Rootless containers need it to set resource limits. cgroups v1 is legacy: systemd 258 (2025) removed support for it.
 
 ---
 
@@ -854,7 +853,7 @@ stat -fc %T /sys/fs/cgroup/
 
 # OverlayFS and Docker's Storage Driver
 
-Docker uses **overlay2** as its default storage driver. It is built on the Linux kernel's **OverlayFS** — a **union filesystem** that merges multiple directory layers into a single unified view.
+Docker stores image layers with the Linux kernel's **OverlayFS**: the classic **overlay2** storage driver, or, on new installations since Docker 29, the **overlayfs snapshotter** of the containerd image store. OverlayFS is — a **union filesystem** that merges multiple directory layers into a single unified view.
 
 **How it works:**
 
@@ -886,7 +885,8 @@ Docker uses **overlay2** as its default storage driver. It is built on the Linux
 
 ```bash
 # Check Docker's storage driver
-docker info | grep "Storage Driver"
+# (overlay2, or overlayfs with the containerd image store)
+docker info | grep -A1 "Storage Driver"
 
 # See the layers of an image
 docker inspect ubuntu --format '{{json .RootFS.Layers}}' | python3 -m json.tool
@@ -919,7 +919,7 @@ docker exec <container> cat /proc/1/mountinfo | grep overlay
 
 <div class="col">
 
-what is different is each linux distro?
+What is different in each Linux distribution?
 </div>
 </div>
 
@@ -963,7 +963,7 @@ Since containers share a kernel with the host, running Linux containers directly
 | **Kernel Sharing** | All share host kernel | Separate kernels |
 | **Image Security** | Relies on trusted base images | Less exposure to untrusted images |
 | **Configuration** | Complex, prone to misconfig | More straightforward |
-| **Resource Isolation** | cgroups, can be bypassed | Harder to escape |
+| **Resource Isolation** | cgroups, but no limits unless you set them | Fixed resources per VM |
 | **Runtime Security** | Difficult to monitor ephemeral workloads | Easier to monitor |
 
 ---
@@ -1095,7 +1095,7 @@ curl -k https://<k8s-api>:6443/api/v1/pods
 - Base image updated upstream with a vulnerability → all downstream images affected
 
 **Mitigation:**
-- Use **Docker Content Trust** (`DOCKER_CONTENT_TRUST=1`) to verify image signatures
+- Verify image signatures with **Cosign** (Sigstore); Docker Content Trust (Notary v1) has been retired
 - Pin images by **digest** not just tag: `python@sha256:abc123...`
 - Scan images in CI/CD with Trivy/Grype **before** deployment
 - Use private registries with access control and vulnerability scanning
@@ -1138,10 +1138,15 @@ docker exec <container> id
 
 **Example:**
 - Exploiting vulnerabilities in the container runtime or abusing host system misconfigurations
-- Using a misconfigured capability like `CAP_SYS_ADMIN` or a kernel exploit to mount host directories
+- A host directory mounted into the container: no special capability is needed
+- `--privileged` (or `CAP_SYS_ADMIN` without seccomp/AppArmor): mount the host's disk
 
 ```bash
-docker run --cap-add=SYS_ADMIN -v /:/mnt alpine chroot /mnt
+# a host mount is enough
+docker run --rm -it -v /:/mnt alpine chroot /mnt
+# privileged: mount the host disk (find its name with lsblk)
+docker run --rm -it --privileged alpine \
+  sh -c 'mount /dev/sda1 /mnt && chroot /mnt'
 ```
 
 **Mitigation:**
@@ -1161,7 +1166,7 @@ The Docker socket is the API endpoint for the Docker daemon. Mounting it into a 
 # Mount the socket into a container
 docker run -v /var/run/docker.sock:/var/run/docker.sock -it docker sh
 
-# From inside: create a privileged container that mounts the host root
+# From inside: start a new container that mounts the host root
 docker run -v /:/host -it alpine chroot /host
 
 # You now have a root shell on the host
@@ -1170,7 +1175,7 @@ cat /etc/shadow
 
 **Why it matters:** CI/CD tools, monitoring agents, and deployment tools often request socket access. Granting it = granting root.
 
-**Mitigation:** Avoid socket mounts. If required: use `:ro`, restrict capabilities, or use alternatives like Sysbox.
+**Mitigation:** Avoid socket mounts. `:ro` does **not** help: it applies to the socket file, not to the API calls made through it. If a tool needs the API, put a socket proxy in front that allows only the calls it needs (e.g. read-only `GET`s), or use rootless Docker or Sysbox.
 
 ---
 
@@ -1242,7 +1247,7 @@ FROM ubuntu:latest
 
 Use:
 ```dockerfile
-FROM python:3.11-alpine
+FROM python:3.14-alpine
 ```
 
 ---
@@ -1283,7 +1288,7 @@ Avoids pulling updated images with unknown changes or vulnerabilities.
 
 Use:
 ```dockerfile
-FROM node:18.16.1-alpine
+FROM node:24.24.0-alpine
 ```
 
 Instead of:
@@ -1303,21 +1308,24 @@ Limits the damage if the container is compromised.
 
 Bad:
 ```dockerfile
-FROM node:18
+FROM node:24-alpine
 WORKDIR /app
 COPY . .
-CMD ["node", "server.js"]  # runs as root user
+# no USER: runs as root
+CMD ["node", "server.js"]
 ```
 
 Good:
 ```dockerfile
-FROM node:18
+FROM node:24-alpine
 WORKDIR /app
-RUN adduser -D myuser
-USER myuser
 COPY . .
+# the node images already have a user "node" (UID 1000)
+USER node
 CMD ["node", "server.js"]
 ```
+
+Other images: `RUN adduser -D app` (Alpine/BusyBox) or `RUN useradd -r app` (Debian, Ubuntu). A `#` after an instruction is not a comment in a Dockerfile.
 
 ---
 
@@ -1327,18 +1335,17 @@ Keeps final image clean by excluding build tools and secrets.
 
 ```dockerfile
 ### Stage 1: Build the frontend ###
-FROM node:18.17.0-alpine AS builder
+FROM node:24-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
-RUN npm install
+RUN npm ci
 COPY . .
 RUN npm run build
 
 ### Stage 2: Serve with NGINX ###
-FROM nginx:1.25-alpine
+FROM nginx:1.30-alpine
 COPY --from=builder /app/build /usr/share/nginx/html
 EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
 ```
 
 ---
@@ -1362,12 +1369,12 @@ Image scanning detects **known CVEs**, but an SBOM tracks **every dependency** i
 
 - An SBOM is a complete inventory of all packages, libraries, and versions in an image
 - Essential for **incident response**: when a new CVE drops, you can instantly check which images are affected
-- Required by regulations (US Executive Order 14028, EU CRA)
+- Required for software sold to the US government (Executive Order 14028) and by the EU Cyber Resilience Act (from December 2027)
 
 Tools:
 - **Syft** -- generates SBOMs from container images: `syft <image>`
 - **Trivy** -- can generate SBOMs: `trivy image --format spdx-json <image>`
-- **docker sbom** -- `docker sbom <image>`
+- **Docker** -- `docker scout sbom <image>`, or attach one at build time with `docker buildx build --sbom=true`
 
 Formats: **SPDX**, **CycloneDX**
 
@@ -1406,7 +1413,7 @@ While both are essential for securing the build process, they serve very differe
 
 A modern secure build pipeline combines all the tools into a verifiable **chain of trust**:
 
-![](./img/sbom.png)
+![h:320](./img/secure-build-chain.svg)
 
 | Step | Tool | Purpose |
 |---|---|---|
@@ -1455,8 +1462,9 @@ ENV DB_PASSWORD=supersecret
 ```
 
 Good:
-- Use runtime secret management (e.g., Docker secrets, Kubernetes secrets)
-- Inject at runtime via environment variables
+- At build time: `RUN --mount=type=secret,id=token ...` (never stored in a layer)
+- At run time: mount secrets as **files** (Compose/Docker secrets, Kubernetes Secrets as volumes)
+- Avoid environment variables for secrets: they show in `docker inspect` and leak into logs and child processes
 
 ---
 
@@ -1475,7 +1483,7 @@ For production, use a dedicated secret management system instead of environment 
 
 Kubernetes integration:
 - **External Secrets Operator** -- syncs secrets from external stores into K8s Secrets
-- **CSI Secret Store Driver** -- mounts secrets as volumes from Vault, Azure, AWS, GCP
+- **Secrets Store CSI Driver** -- mounts secrets as volumes from Vault, Azure, AWS, GCP
 
 ---
 
@@ -1508,14 +1516,18 @@ RUN chmod 640 /etc/myapp/config.yaml
 
 Ensures image integrity and authenticity.
 
-Tools:
-- **Cosign** - https://github.com/sigstore/cosign
-- **Content trust in Docker** - https://docs.docker.com/engine/security/trust/
+Tool: **Cosign** (Sigstore) - https://github.com/sigstore/cosign
+
+Sign the **digest** that the registry reports after the push, not a tag (a tag can be moved):
 
 ```bash
-cosign sign myapp:1.0
-cosign verify myapp:1.0
+cosign sign ghcr.io/org/myapp@sha256:...
+cosign verify ghcr.io/org/myapp@sha256:... \
+  --certificate-identity=you@example.com \
+  --certificate-oidc-issuer=https://github.com/login/oauth
 ```
+
+Docker Content Trust (Notary v1) has been retired; use Cosign instead.
 
 ---
 
@@ -1548,7 +1560,7 @@ A provenance attestation is a signed JSON document that records **who** built th
 
 ```json
 {
-  "_type": "https://in-toto.io/Statement/v0.1",
+  "_type": "https://in-toto.io/Statement/v1",
   "subject": [
     { "name": "myapp", "digest": { "sha256": "abc123..." } }
   ],
@@ -1558,7 +1570,7 @@ A provenance attestation is a signed JSON document that records **who** built th
       "buildType": "https://github.com/actions/runner",
       "externalParameters": {
         "source": "git+https://github.com/org/myapp@refs/heads/main",
-        "builderImage": "docker.io/library/golang:1.22"
+        "builderImage": "docker.io/library/golang:1.27"
       }
     },
     "runDetails": {
@@ -1571,8 +1583,11 @@ A provenance attestation is a signed JSON document that records **who** built th
 
 ```bash
 # Generate and verify provenance with Cosign
-cosign attest --predicate provenance.json --type slsaprovenance myapp:1.0
-cosign verify-attestation --type slsaprovenance myapp:1.0
+cosign attest --predicate provenance.json \
+  --type slsaprovenance1 ghcr.io/org/myapp@sha256:...
+cosign verify-attestation --type slsaprovenance1 \
+  --certificate-identity=... --certificate-oidc-issuer=... \
+  ghcr.io/org/myapp@sha256:...
 ```
 
 ---
@@ -1603,20 +1618,21 @@ docker run --cap-drop=ALL --cap-add=NET_BIND_SERVICE --read-only mysecureimage
 # Hardening Docker Compose
 
 
-Apply all runtime hardening in `docker-compose.yaml` -- treat it as a security policy:
+Apply all runtime hardening in `compose.yaml` -- treat it as a security policy:
 
 ```yaml
 services:
   web:
-    image: nginx:alpine
-    cap_drop:
-      - ALL
-    cap_add:
+    image: nginx:1.30-alpine
+    ports: ["8080:80"]
+    cap_drop: [ALL]
+    cap_add:          # what the official nginx image needs
       - NET_BIND_SERVICE
+      - CHOWN         # entrypoint fixes cache dir ownership
+      - SETUID        # master (root) starts workers as "nginx"
+      - SETGID
     read_only: true
-    tmpfs:
-      - /tmp
-      - /var/cache/nginx
+    tmpfs: [/tmp, /var/cache/nginx, /var/run]
     security_opt:
       - no-new-privileges:true
     deploy:
@@ -1624,12 +1640,14 @@ services:
         limits:
           memory: 128M
           cpus: "0.5"
-    pids_limit: 50
+          pids: 50
 ```
+
+`nginxinc/nginx-unprivileged` (port 8080, non-root) needs no capabilities at all.
 
 | Setting | Default | Hardened |
 |---|---|---|
-| Capabilities | ~14 | Only what's needed |
+| Capabilities | 14 | Only what's needed (4 for nginx) |
 | Filesystem | Read-write | Read-only + tmpfs |
 | Memory | Unlimited | Capped |
 | PID limit | Unlimited | Capped |
@@ -1681,7 +1699,7 @@ Both are kernel-level security features that restrict what a process can do, but
 | **Logic** | "Does this process have permission to do X?" | "Is this process allowed to call syscall Y?" |
 | **Configuration** | Adding/dropping from a list | JSON profiles defining allowed/blocked syscalls |
 | **Example** | `CAP_NET_BIND_SERVICE` allows binding to port 80 | Blocking `execve` prevents running new programs |
-| **Granularity** | ~40 capability groups | ~300+ individual syscalls |
+| **Granularity** | 41 capabilities | about 380 individual syscalls (x86-64) |
 | **Docker usage** | `--cap-drop=ALL --cap-add=...` | `--security-opt seccomp=profile.json` |
 
 > They are **complementary**: a process might have `CAP_NET_RAW` (capability to use raw sockets), but seccomp can still block the `socket()` syscall. Use both for defense in depth.
@@ -1706,11 +1724,11 @@ Seccomp checks first: a blocked syscall never reaches the capability check. A sy
 
 - **Not just another syscall filter like Seccomp.** eBPF attaches to **kprobes**, **tracepoints**, and **LSM hooks** deep inside the kernel -- it can observe file access, network connections, process execution, and privilege escalation at points that Seccomp and LSMs cannot reach
 - Operates **earlier or deeper** than standard LSM hooks (AppArmor/SELinux) depending on the probe type
-- No kernel modules or agents required -- runs safely in-kernel with a built-in verifier
+- No kernel modules needed: a user-space agent (e.g. the Tetragon daemon) loads the programs, and the kernel's verifier checks them before they run
 
 **Tools:**
-- **Tetragon** -- kernel-level security observability and enforcement (by Cilium/Isovalent, CNCF project)
-- **Falco** -- runtime threat detection using eBPF probes (CNCF project)
+- **Tetragon** -- kernel-level security observability and enforcement (part of the Cilium project, CNCF graduated; started by Isovalent)
+- **Falco** -- runtime threat detection using eBPF probes (CNCF graduated; created by Sysdig)
 - **Tracee** -- runtime security and forensics using eBPF (by Aqua Security)
 
 ```bash
@@ -1732,8 +1750,8 @@ While Seccomp is a static filter at the syscall entry point, eBPF is a programma
 | Feature | Seccomp | eBPF Security |
 |---|---|---|
 | **Primary role** | A static **gatekeeper** that blocks syscalls | A dynamic **observer** that monitors and acts on syscalls |
-| **Action** | Hard deny — kills the process if it uses a forbidden syscall | Context-aware — can log, alert, or block based on syscall **arguments** |
-| **Awareness** | Binary: "Is this syscall allowed? Yes/No" | Rich: "Who called it, with what args, from which container?" |
+| **Action** | Hard deny — returns an error (`EPERM` in Docker's profile) or kills the process | Context-aware — can log, alert, or block based on syscall **arguments** |
+| **Awareness** | Syscall number and numeric arguments; cannot read pointers such as file paths | Rich: "Who called it, with what args, from which container?" |
 | **Configuration** | JSON profiles listing allowed/blocked syscalls | TracingPolicies with selectors, argument filters, namespace matching |
 | **Overhead** | Near zero (in-kernel BPF filter) | Very low (in-kernel eBPF programs) |
 | **Analogy** | A fixed metal gate | A smart security camera with automated response |
@@ -1752,8 +1770,8 @@ While Seccomp is a static filter at the syscall entry point, eBPF is a programma
 |---|---|
 | **Runtime threat detection** | Detect shells in containers, crypto miners, reverse shells, access to `/etc/shadow` or cloud credentials. Events feed into SIEMs (Splunk, Elastic). |
 | **Runtime enforcement** | Kill malicious processes at the kernel level (`Sigkill` action) before they complete -- e.g., block kernel module loading from containers. |
-| **Network observability** | L3/L4/L7 flow visibility across pods (via Hubble). Detect unexpected egress, audit service-to-service communication. |
-| **Compliance & audit** | Complete record of every process, file access, and network connection. Satisfies SOC 2, PCI-DSS, HIPAA audit requirements. |
+| **Network observability** | Network events per process; with Cilium and Hubble, L3/L4/L7 flow visibility across pods. Detect unexpected egress. |
+| **Compliance & audit** | Record of processes, file access and network connections. Helps meet audit requirements such as SOC 2, PCI-DSS and HIPAA. |
 | **Incident response** | Full process ancestry (parent → child chains with args) shows exactly how an attacker moved through the system. |
 | **Supply chain attack detection** | Detect behavioral drift -- e.g., a Node.js container suddenly running `curl \| bash`. |
 
@@ -1768,13 +1786,12 @@ While Seccomp is a static filter at the syscall entry point, eBPF is a programma
 An official Docker script that audits your host against the **CIS Docker Benchmark** -- dozens of best practice checks in one command:
 
 ```bash
-docker run --rm --net host --pid host \
-  -v /var/run/docker.sock:/var/run/docker.sock \
-  -v /etc:/etc:ro \
-  -v /usr/lib/systemd:/usr/lib/systemd:ro \
-  -v /etc/docker:/etc/docker:ro \
-  docker/docker-bench-security
+git clone https://github.com/docker/docker-bench-security.git
+cd docker-bench-security
+docker compose run --rm docker-bench-security
 ```
+
+The pre-built `docker/docker-bench-security` image is out of date: build it from the repository.
 
 **Checks include:**
 
@@ -1785,7 +1802,7 @@ docker run --rm --net host --pid host \
 | Container Runtime | Privileged mode, capabilities, read-only fs, PID limits |
 | Container Images | Root user, HEALTHCHECK, content trust |
 
-Output: `[PASS]` `[WARN]` `[INFO]` per check. Run regularly in CI/CD.
+Output: `[PASS]` `[WARN]` `[INFO]` `[NOTE]` per check. Run it regularly, e.g. from cron.
 
 ---
 
@@ -1830,7 +1847,7 @@ It checks every action before it happens and asks:
 
 # All Together
 
-![h:500](./img/all-diag.png)
+![h:500](./img/all-diag.svg)
 
 ---
 
@@ -1843,13 +1860,13 @@ It checks every action before it happens and asks:
 |---|---|---|---|
 | **Purpose** | Restricts system calls | Restricts file access & capabilities | Mandatory Access Control (MAC) |
 | **Granularity** | Fine-grained (syscall level) | Medium (paths & exec profiles) | Very fine-grained (label-based) |
-| **Default Behavior** | Allow all, unless filtered | Deny unless permitted | Deny unless policy allows |
+| **Default Behavior** | No filter: allow all. Docker's profile: allowlist, deny the rest | Deny unless the profile permits | Deny unless policy allows |
 | **Policy Format** | JSON or BPF filters | Plaintext profiles | Policy rules with types & labels |
 | **Ease of Use** | Moderate | Easier (Ubuntu default) | Complex, steep learning curve |
 | **Container Use** | Common in Docker, K8s | Used in Ubuntu, Docker/K8s | Default in RedHat, Fedora, OpenShift |
 | **Portability** | Very portable | Less portable | Low portability |
 | **Enforcement** | Kill or errno on denied syscall | Enforce or complain mode | Enforcing, permissive, or disabled |
-| **Logging** | Via audit subsystem | Via AppArmor logs (`/var/log/syslog`) | Via AVC messages in audit log |
+| **Logging** | Via audit subsystem | Kernel log / audit log (`journalctl -k`, `audit.log`) | Via AVC messages in audit log |
 | **Integration** | Docker, K8s, containerd | Docker, K8s, Snap, LXD | OpenShift, K8s, Podman, libvirt |
 
 ---
@@ -1861,7 +1878,8 @@ It checks every action before it happens and asks:
 **Execution order** -- each layer filters before the next:
 
 ```
-Process  →  Seccomp  →  AppArmor/SELinux  →  eBPF  →  Kernel
+Process  →  Seccomp  →  AppArmor/SELinux  →  Kernel
+                                       eBPF observes (and can act) at any point
            (syscall     (resource access      (observe +
             filter)      policy)               enforce)
 ```
@@ -1876,7 +1894,7 @@ Process  →  Seccomp  →  AppArmor/SELinux  →  eBPF  →  Kernel
 
 > **Analogy**: Seccomp is the **gate** (blocks entire syscall types), AppArmor is the **bouncer** (checks if *this program* can access *this resource*), eBPF is the **security camera with a trigger** (watches everything, can act).
 
-Docker applies **all three by default**: default seccomp profile + default AppArmor profile + eBPF-based monitoring available via Tetragon.
+Docker applies **two by default**: its seccomp profile, and its AppArmor profile (on hosts with AppArmor; SELinux labels on Fedora/RHEL). eBPF monitoring is **not** on by default: you add it with Tetragon or Falco.
 
 ---
 
@@ -1910,7 +1928,8 @@ Map container users to non-privileged users on the host.
 
 Prevents root in the container from being root on the host.
 
-Docker: `--userns=host` or `--userns-remap`
+- Docker: `userns-remap` in `/etc/docker/daemon.json` (daemon-wide), or rootless mode; `--userns=host` turns remapping **off** for one container
+- Kubernetes: `hostUsers: false` in the pod spec (GA since 1.36)
 
 > **Common misconception:** User namespaces do **not** make a container as secure as a VM. You still share the host kernel -- a single kernel zero-day can compromise all containers regardless of namespace isolation. User namespaces reduce the *blast radius* of a compromise, but the shared kernel remains a single point of failure.
 

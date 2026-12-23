@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="304" viewBox="0 0 800 304" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="code-to-containers-title code-to-containers-desc" id="code-to-containers-root">
+    <title id="code-to-containers-title">From code to running containers</title>
+    <desc id="code-to-containers-desc">Three stages: developers and a CI pipeline build, test and scan an image; it is pushed to an internal registry (external registries also exist); an orchestrator pulls images and runs containers on hosts.</desc>
+    <defs>
+      <style>#code-to-containers-root { font-family: 'Inter', 'Lato', system-ui, sans-serif; color: #1e1e1e; }
+      #code-to-containers-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#code-to-containers-root .diagram-container { overflow-x: visible; }
+}</style><marker id="code-to-containers-code-to-containers-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#555555"/></marker><marker id="code-to-containers-code-to-containers-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6db5"/></marker><marker id="code-to-containers-code-to-containers-arrow-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e08a1e"/></marker></defs>
+    <rect width="100%" height="100%" fill="#ffffff"/>
+    <rect x="16" y="24" width="240" height="264" rx="8" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1" fill-opacity="0.02" stroke-opacity="0.18"/>
+    <rect x="28" y="16" width="134" height="16" fill="#ffffff"/>
+    <text x="34" y="28" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">1 · BUILD &amp; TEST</text>
+    <rect x="280" y="24" width="240" height="264" rx="8" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1" fill-opacity="0.02" stroke-opacity="0.18"/>
+    <rect x="292" y="16" width="180" height="16" fill="#ffffff"/>
+    <text x="298" y="28" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">2 · STORE &amp; DISTRIBUTE</text>
+    <rect x="544" y="24" width="240" height="264" rx="8" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1" fill-opacity="0.02" stroke-opacity="0.18"/>
+    <rect x="556" y="16" width="134" height="16" fill="#ffffff"/>
+    <text x="562" y="28" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">3 · DEPLOY &amp; RUN</text>
+    <rect x="560" y="136" width="64" height="136" rx="8" fill="none" stroke="#9e9e9e" stroke-width="1"/>
+    <rect x="632" y="136" width="64" height="136" rx="8" fill="none" stroke="#9e9e9e" stroke-width="1"/>
+    <rect x="704" y="136" width="64" height="136" rx="8" fill="none" stroke="#9e9e9e" stroke-width="1"/>
+    <path d="M 136,104 V 130" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#code-to-containers-code-to-containers-arrow)"/>
+    <path d="M 136,188 V 214" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#code-to-containers-code-to-containers-arrow)"/>
+    <path d="M 240,244 H 294" fill="none" stroke="#2f6db5" stroke-width="2" marker-end="url(#code-to-containers-code-to-containers-arrow-accent)"/>
+    <rect x="248" y="222" width="40" height="18" rx="2" fill="#ffffff"/>
+    <text x="268" y="236" fill="#666666" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PUSH</text>
+    <path d="M 504,68 H 558" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#code-to-containers-code-to-containers-arrow)"/>
+    <rect x="511" y="46" width="40" height="18" rx="2" fill="#ffffff"/>
+    <text x="531" y="60" fill="#666666" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PULL</text>
+    <path d="M 504,244 H 524 Q 532,244 532,236 V 92 Q 532,84 540,84 H 558" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#code-to-containers-code-to-containers-arrow)"/>
+    <rect x="538" y="114" width="40" height="18" rx="2" fill="#ffffff"/>
+    <text x="542" y="128" fill="#666666" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">PULL</text>
+    <path d="M 592,104 V 134" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#code-to-containers-code-to-containers-arrow)"/>
+    <path d="M 664,104 V 134" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#code-to-containers-code-to-containers-arrow)"/>
+    <path d="M 736,104 V 134" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#code-to-containers-code-to-containers-arrow)"/>
+    <rect x="32" y="48" width="208" height="56" rx="6" fill="#ffffff"/>
+    <rect x="32" y="48" width="208" height="56" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="136.0" y="74.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Developers</text>
+    <text x="136.0" y="92.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">code + Dockerfile</text>
+    <rect x="32" y="132" width="208" height="56" rx="6" fill="#ffffff"/>
+    <rect x="32" y="132" width="208" height="56" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="136.0" y="158.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">CI pipeline</text>
+    <text x="136.0" y="176.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">build · test · scan</text>
+    <rect x="32" y="216" width="208" height="56" rx="6" fill="#ffffff"/>
+    <rect x="32" y="216" width="208" height="56" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="136.0" y="242.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Image</text>
+    <text x="136.0" y="260.0" fill="#1f4e8c" font-size="13" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">myapi:1.2</text>
+    <rect x="296" y="48" width="208" height="56" rx="6" fill="#ffffff"/>
+    <rect x="296" y="48" width="208" height="56" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="400.0" y="74.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">External registry</text>
+    <text x="400.0" y="92.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Docker Hub, vendor images</text>
+    <rect x="296" y="140" width="208" height="40" rx="6" fill="#ffffff"/>
+    <rect x="296" y="140" width="208" height="40" rx="6" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.2" stroke-dasharray="4,3" fill-opacity="0.02" stroke-opacity="0.35"/>
+    <text x="400.0" y="164.9" fill="#555555" font-size="14" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">OCI image &amp; distribution</text>
+    <rect x="296" y="216" width="208" height="56" rx="6" fill="#ffffff"/>
+    <rect x="296" y="216" width="208" height="56" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="400.0" y="242.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Internal registry</text>
+    <text x="400.0" y="260.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Harbor, GHCR, ECR, …</text>
+    <rect x="560" y="48" width="208" height="56" rx="6" fill="#ffffff"/>
+    <rect x="560" y="48" width="208" height="56" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="664.0" y="74.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Orchestrator</text>
+    <text x="664.0" y="92.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Kubernetes, Swarm, Nomad</text>
+    <text x="592" y="156" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">HOST</text>
+    <rect x="568" y="168" width="48" height="40" rx="6" fill="#ffffff"/>
+    <rect x="568" y="168" width="48" height="40" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="592.0" y="192.55" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">ctr</text>
+    <rect x="568" y="220" width="48" height="40" rx="6" fill="#ffffff"/>
+    <rect x="568" y="220" width="48" height="40" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="592.0" y="244.55" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">ctr</text>
+    <text x="664" y="156" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">HOST</text>
+    <rect x="640" y="168" width="48" height="40" rx="6" fill="#ffffff"/>
+    <rect x="640" y="168" width="48" height="40" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="664.0" y="192.55" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">ctr</text>
+    <rect x="640" y="220" width="48" height="40" rx="6" fill="#ffffff"/>
+    <rect x="640" y="220" width="48" height="40" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="664.0" y="244.55" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">ctr</text>
+    <text x="736" y="156" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">HOST</text>
+    <rect x="712" y="168" width="48" height="40" rx="6" fill="#ffffff"/>
+    <rect x="712" y="168" width="48" height="40" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="736.0" y="192.55" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">ctr</text>
+    <rect x="712" y="220" width="48" height="40" rx="6" fill="#ffffff"/>
+    <rect x="712" y="220" width="48" height="40" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="736.0" y="244.55" fill="#1e1e1e" font-size="13" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">ctr</text>
+</svg>

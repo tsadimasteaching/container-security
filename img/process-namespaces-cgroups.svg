@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="256" viewBox="0 0 800 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="process-namespaces-cgroups-title process-namespaces-cgroups-desc" id="process-namespaces-cgroups-root">
+    <title id="process-namespaces-cgroups-title">A container: a process plus namespaces and cgroups</title>
+    <desc id="process-namespaces-cgroups-desc">An ordinary process with its own root filesystem from the image; namespaces (pid, net, mnt, uts, ipc, user, cgroup, time) limit what it can see, cgroups (CPU, memory, block I/O, PIDs) limit what it can use.</desc>
+    <defs>
+      <style>#process-namespaces-cgroups-root { font-family: 'Inter', 'Lato', system-ui, sans-serif; color: #1e1e1e; }
+      #process-namespaces-cgroups-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#process-namespaces-cgroups-root .diagram-container { overflow-x: visible; }
+}</style><marker id="process-namespaces-cgroups-process-namespaces-cgroups-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#555555"/></marker><marker id="process-namespaces-cgroups-process-namespaces-cgroups-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6db5"/></marker><marker id="process-namespaces-cgroups-process-namespaces-cgroups-arrow-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e08a1e"/></marker></defs>
+    <rect width="100%" height="100%" fill="#ffffff"/>
+    <rect x="16" y="24" width="224" height="216" rx="8" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1" fill-opacity="0.02" stroke-opacity="0.18"/>
+    <rect x="28" y="16" width="88" height="16" fill="#ffffff"/>
+    <text x="34" y="28" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">NAMESPACES</text>
+    <rect x="560" y="24" width="224" height="216" rx="8" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1" fill-opacity="0.02" stroke-opacity="0.18"/>
+    <rect x="572" y="16" width="65" height="16" fill="#ffffff"/>
+    <text x="578" y="28" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">CGROUPS</text>
+    <path d="M 240,104 H 290" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#process-namespaces-cgroups-process-namespaces-cgroups-arrow)"/>
+    <path d="M 560,104 H 510" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#process-namespaces-cgroups-process-namespaces-cgroups-arrow)"/>
+    <text x="128" y="52" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle" font-style="italic">what the process can see</text>
+    <rect x="32" y="68" width="92" height="32" rx="6" fill="#ffffff"/>
+    <rect x="32" y="68" width="92" height="32" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="78.0" y="88.9" fill="#1e1e1e" font-size="14" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">pid</text>
+    <rect x="132" y="68" width="92" height="32" rx="6" fill="#ffffff"/>
+    <rect x="132" y="68" width="92" height="32" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="178.0" y="88.9" fill="#1e1e1e" font-size="14" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">net</text>
+    <rect x="32" y="108" width="92" height="32" rx="6" fill="#ffffff"/>
+    <rect x="32" y="108" width="92" height="32" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="78.0" y="128.9" fill="#1e1e1e" font-size="14" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">mnt</text>
+    <rect x="132" y="108" width="92" height="32" rx="6" fill="#ffffff"/>
+    <rect x="132" y="108" width="92" height="32" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="178.0" y="128.9" fill="#1e1e1e" font-size="14" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">uts</text>
+    <rect x="32" y="148" width="92" height="32" rx="6" fill="#ffffff"/>
+    <rect x="32" y="148" width="92" height="32" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="78.0" y="168.9" fill="#1e1e1e" font-size="14" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">ipc</text>
+    <rect x="132" y="148" width="92" height="32" rx="6" fill="#ffffff"/>
+    <rect x="132" y="148" width="92" height="32" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="178.0" y="168.9" fill="#1e1e1e" font-size="14" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">user</text>
+    <rect x="32" y="188" width="92" height="32" rx="6" fill="#ffffff"/>
+    <rect x="32" y="188" width="92" height="32" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="78.0" y="208.9" fill="#1e1e1e" font-size="14" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">cgroup</text>
+    <rect x="132" y="188" width="92" height="32" rx="6" fill="#ffffff"/>
+    <rect x="132" y="188" width="92" height="32" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="178.0" y="208.9" fill="#1e1e1e" font-size="14" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">time</text>
+    <text x="672" y="52" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle" font-style="italic">what the process can use</text>
+    <rect x="576" y="68" width="192" height="32" rx="6" fill="#ffffff"/>
+    <rect x="576" y="68" width="192" height="32" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="672.0" y="88.9" fill="#1e1e1e" font-size="14" font-weight="500" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">CPU</text>
+    <rect x="576" y="108" width="192" height="32" rx="6" fill="#ffffff"/>
+    <rect x="576" y="108" width="192" height="32" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="672.0" y="128.9" fill="#1e1e1e" font-size="14" font-weight="500" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">memory</text>
+    <rect x="576" y="148" width="192" height="32" rx="6" fill="#ffffff"/>
+    <rect x="576" y="148" width="192" height="32" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="672.0" y="168.9" fill="#1e1e1e" font-size="14" font-weight="500" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">block I/O</text>
+    <rect x="576" y="188" width="192" height="32" rx="6" fill="#ffffff"/>
+    <rect x="576" y="188" width="192" height="32" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="672.0" y="208.9" fill="#1e1e1e" font-size="14" font-weight="500" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">PIDs</text>
+    <rect x="292" y="72" width="216" height="64" rx="6" fill="#ffffff"/>
+    <rect x="292" y="72" width="216" height="64" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="400.0" y="102.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Process</text>
+    <text x="400.0" y="120.0" fill="#1f4e8c" font-size="13" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">python app.py</text>
+    <rect x="292" y="156" width="216" height="56" rx="6" fill="#ffffff"/>
+    <rect x="292" y="156" width="216" height="56" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="400.0" y="182.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Root filesystem</text>
+    <text x="400.0" y="200.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">its own, from the image</text>
+</svg>

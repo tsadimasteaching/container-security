@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="456" viewBox="0 0 800 456" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="all-diag-title all-diag-desc" id="all-diag-root">
+    <title id="all-diag-title">The kernel's security gates for a system call</title>
+    <desc id="all-diag-desc">A system call from a container process passes seccomp, then AppArmor or SELinux, then the capability check before the kernel does the work; each gate can deny it with EPERM or a kill, and eBPF tools such as Tetragon observe the kernel and can alert or block.</desc>
+    <defs>
+      <style>#all-diag-root { font-family: 'Inter', 'Lato', system-ui, sans-serif; color: #1e1e1e; }
+      #all-diag-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#all-diag-root .diagram-container { overflow-x: visible; }
+}</style><marker id="all-diag-all-diag-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#555555"/></marker><marker id="all-diag-all-diag-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6db5"/></marker><marker id="all-diag-all-diag-arrow-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e08a1e"/></marker></defs>
+    <rect width="100%" height="100%" fill="#ffffff"/>
+    <path d="M 400,64 V 102" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#all-diag-all-diag-arrow)"/>
+    <rect x="408" y="75" width="95" height="18" rx="2" fill="#ffffff"/>
+    <text x="412" y="89" fill="#666666" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">SYSTEM CALL</text>
+    <path d="M 400,160 V 198" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#all-diag-all-diag-arrow)"/>
+    <rect x="408" y="171" width="63" height="18" rx="2" fill="#ffffff"/>
+    <text x="412" y="185" fill="#666666" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">ALLOWED</text>
+    <path d="M 400,256 V 294" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#all-diag-all-diag-arrow)"/>
+    <rect x="408" y="267" width="63" height="18" rx="2" fill="#ffffff"/>
+    <text x="412" y="281" fill="#666666" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">ALLOWED</text>
+    <path d="M 400,352 V 390" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#all-diag-all-diag-arrow)"/>
+    <rect x="408" y="363" width="63" height="18" rx="2" fill="#ffffff"/>
+    <text x="412" y="377" fill="#666666" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">ALLOWED</text>
+    <path d="M 568,132 H 630" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#all-diag-all-diag-arrow)"/>
+    <path d="M 568,228 H 630" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#all-diag-all-diag-arrow)"/>
+    <path d="M 568,324 H 630" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#all-diag-all-diag-arrow)"/>
+    <path d="M 96,200 L 96,48 Q 96,40 104,40 L 230,40" fill="none" stroke="#2f6db5" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#all-diag-all-diag-arrow-accent)"/>
+    <rect x="104" y="114" width="111" height="18" rx="2" fill="#ffffff"/>
+    <text x="108" y="128" fill="#1f4e8c" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">ALERT / BLOCK</text>
+    <path d="M 96,256 L 96,408 Q 96,416 104,416 L 230,416" fill="none" stroke="#555555" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#all-diag-all-diag-arrow)"/>
+    <rect x="104" y="330" width="71" height="18" rx="2" fill="#ffffff"/>
+    <text x="108" y="344" fill="#666666" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">OBSERVES</text>
+    <rect x="232" y="16" width="336" height="48" rx="6" fill="#ffffff"/>
+    <rect x="232" y="16" width="336" height="48" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="400.0" y="45.25" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Application / container process</text>
+    <rect x="232" y="104" width="336" height="56" rx="6" fill="#ffffff"/>
+    <rect x="232" y="104" width="336" height="56" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="400.0" y="130.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Seccomp filter</text>
+    <text x="400.0" y="148.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">may it make this system call?</text>
+    <rect x="232" y="200" width="336" height="56" rx="6" fill="#ffffff"/>
+    <rect x="232" y="200" width="336" height="56" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="400.0" y="226.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">AppArmor / SELinux</text>
+    <text x="400.0" y="244.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">may this program access this resource?</text>
+    <rect x="232" y="296" width="336" height="56" rx="6" fill="#ffffff"/>
+    <rect x="232" y="296" width="336" height="56" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="400.0" y="322.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Capabilities</text>
+    <text x="400.0" y="340.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">does it hold the privilege?</text>
+    <rect x="232" y="392" width="336" height="48" rx="6" fill="#ffffff"/>
+    <rect x="232" y="392" width="336" height="48" rx="6" fill="#fdecd5" stroke="#e08a1e" stroke-width="1.2"/>
+    <text x="400.0" y="421.6" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Linux kernel does the work</text>
+    <rect x="632" y="104" width="152" height="248" rx="6" fill="#ffffff"/>
+    <rect x="632" y="104" width="152" height="248" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="708.0" y="221.8" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Denied</text>
+    <text x="708.0" y="243.0" fill="#555555" font-size="13" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">EPERM or kill</text>
+    <rect x="16" y="200" width="160" height="56" rx="6" fill="#ffffff"/>
+    <rect x="16" y="200" width="160" height="56" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="96.0" y="226.0" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">eBPF (Tetragon)</text>
+    <text x="96.0" y="244.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">hooks &amp; tracing</text>
+</svg>

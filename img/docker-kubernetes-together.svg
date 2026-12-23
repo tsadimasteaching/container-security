@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="420" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="docker-kubernetes-together-title docker-kubernetes-together-desc" id="docker-kubernetes-together-root">
+    <title id="docker-kubernetes-together-title">Docker and Kubernetes together</title>
+    <desc id="docker-kubernetes-together-desc">Docker reaches containerd through the containerd API, the kubelet reaches CRI-O through the CRI; both use the OCI runtime spec to run runc or crun, which create plain Linux processes.</desc>
+    <defs>
+      <style>#docker-kubernetes-together-root { font-family: 'Inter', 'Lato', system-ui, sans-serif; color: #1e1e1e; }
+      #docker-kubernetes-together-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#docker-kubernetes-together-root .diagram-container { overflow-x: visible; }
+}</style><marker id="docker-kubernetes-together-docker-kubernetes-together-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#555555"/></marker><marker id="docker-kubernetes-together-docker-kubernetes-together-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6db5"/></marker><marker id="docker-kubernetes-together-docker-kubernetes-together-arrow-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e08a1e"/></marker></defs>
+    <rect width="100%" height="100%" fill="#ffffff"/>
+    <line x1="488" y1="116" x2="784" y2="116" stroke="#555555" stroke-width="1.2" stroke-dasharray="6,4"/>
+    <text x="488" y="108" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">CRI</text>
+    <line x1="16" y1="236" x2="784" y2="236" stroke="#555555" stroke-width="1.2" stroke-dasharray="6,4"/>
+    <text x="16" y="228" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">OCI RUNTIME SPEC</text>
+    <text x="168" y="20" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">DOCKER</text>
+    <text x="488" y="20" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">KUBERNETES</text>
+    <path d="M 316,80 V 150" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#docker-kubernetes-together-docker-kubernetes-together-arrow)"/>
+    <rect x="324" y="106" width="118" height="18" rx="2" fill="#ffffff"/>
+    <text x="328" y="120" fill="#666666" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">CONTAINERD API</text>
+    <path d="M 636,80 V 150" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#docker-kubernetes-together-docker-kubernetes-together-arrow)"/>
+    <path d="M 316,200 V 270" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#docker-kubernetes-together-docker-kubernetes-together-arrow)"/>
+    <path d="M 636,200 V 270" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#docker-kubernetes-together-docker-kubernetes-together-arrow)"/>
+    <path d="M 316,320 V 354" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#docker-kubernetes-together-docker-kubernetes-together-arrow)"/>
+    <path d="M 636,320 V 354" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#docker-kubernetes-together-docker-kubernetes-together-arrow)"/>
+    <text x="784" y="138" fill="#555555" font-size="13" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="end">gRPC API</text>
+    <rect x="168" y="32" width="296" height="48" rx="6" fill="#ffffff"/>
+    <rect x="168" y="32" width="296" height="48" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="316.0" y="61.6" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">docker CLI → dockerd</text>
+    <rect x="488" y="32" width="296" height="48" rx="6" fill="#ffffff"/>
+    <rect x="488" y="32" width="296" height="48" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="636.0" y="61.6" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">kubelet</text>
+    <rect x="168" y="152" width="296" height="48" rx="6" fill="#ffffff"/>
+    <rect x="168" y="152" width="296" height="48" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="316.0" y="181.6" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">containerd</text>
+    <rect x="488" y="152" width="296" height="48" rx="6" fill="#ffffff"/>
+    <rect x="488" y="152" width="296" height="48" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="636.0" y="181.6" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">CRI-O</text>
+    <rect x="168" y="272" width="296" height="48" rx="6" fill="#ffffff"/>
+    <rect x="168" y="272" width="296" height="48" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="316.0" y="301.6" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">runc</text>
+    <rect x="488" y="272" width="296" height="48" rx="6" fill="#ffffff"/>
+    <rect x="488" y="272" width="296" height="48" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="636.0" y="301.6" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">crun, …</text>
+    <rect x="168" y="356" width="616" height="48" rx="6" fill="#ffffff"/>
+    <rect x="168" y="356" width="616" height="48" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="476.0" y="385.6" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Containers: usually plain Linux processes</text>
+</svg>

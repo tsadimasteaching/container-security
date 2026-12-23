@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="372" viewBox="0 0 800 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="syscalls-title syscalls-desc" id="syscalls-root">
+    <title id="syscalls-title">User space, the syscall interface and the kernel</title>
+    <desc id="syscalls-desc">A user program calls write(); the C library turns it into a system call that crosses the privilege boundary into the kernel, where sys_write() does the work. All containers on a host call the same kernel.</desc>
+    <defs>
+      <style>#syscalls-root { font-family: 'Inter', 'Lato', system-ui, sans-serif; color: #1e1e1e; }
+      #syscalls-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#syscalls-root .diagram-container { overflow-x: visible; }
+}</style><marker id="syscalls-syscalls-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#555555"/></marker><marker id="syscalls-syscalls-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6db5"/></marker><marker id="syscalls-syscalls-arrow-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e08a1e"/></marker></defs>
+    <rect width="100%" height="100%" fill="#ffffff"/>
+    <rect x="16" y="24" width="768" height="168" rx="8" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1" fill-opacity="0.02" stroke-opacity="0.18"/>
+    <rect x="28" y="16" width="88" height="16" fill="#ffffff"/>
+    <text x="34" y="28" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">USER SPACE</text>
+    <line x1="16" y1="216" x2="784" y2="216" stroke="#1e1e1e" stroke-width="1" stroke-dasharray="6,4"/>
+    <rect x="16" y="240" width="768" height="116" rx="8" fill="#e08a1e" stroke="#e08a1e" stroke-width="1" fill-opacity="0.05"/>
+    <rect x="28" y="232" width="104" height="16" fill="#ffffff"/>
+    <text x="34" y="244" fill="#9a5a0e" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">KERNEL SPACE</text>
+    <path d="M 400,104 V 118" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#syscalls-syscalls-arrow)"/>
+    <path d="M 400,176 V 262" fill="none" stroke="#e08a1e" stroke-width="2" marker-end="url(#syscalls-syscalls-arrow-orange)"/>
+    <rect x="408" y="196" width="95" height="18" rx="2" fill="#ffffff"/>
+    <text x="412" y="210" fill="#9a5a0e" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">SYSTEM CALL</text>
+    <rect x="264" y="48" width="272" height="56" rx="6" fill="#ffffff"/>
+    <rect x="264" y="48" width="272" height="56" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="400.0" y="74.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">User program</text>
+    <text x="400.0" y="92.0" fill="#1f4e8c" font-size="13" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">calls write()</text>
+    <rect x="264" y="120" width="272" height="56" rx="6" fill="#ffffff"/>
+    <rect x="264" y="120" width="272" height="56" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="400.0" y="146.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">C library (glibc)</text>
+    <text x="400.0" y="164.0" fill="#555555" font-size="13" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">write() → syscall instruction</text>
+    <text x="784" y="208" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="end" font-style="italic">privilege boundary</text>
+    <rect x="264" y="264" width="272" height="56" rx="6" fill="#ffffff"/>
+    <rect x="264" y="264" width="272" height="56" rx="6" fill="#fdecd5" stroke="#e08a1e" stroke-width="1.2"/>
+    <text x="400.0" y="290.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Kernel</text>
+    <text x="400.0" y="308.0" fill="#9a5a0e" font-size="13" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">sys_write() does the work</text>
+    <text x="400" y="344" fill="#9a5a0e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle" font-style="italic">all containers on a host call the same kernel</text>
+</svg>
