@@ -106,7 +106,7 @@ style: |
 <div class="columns">
 <div class="col">
 
-![h:200](./img/virtualization.png)
+![w:560](./img/cpu-time-slicing.svg)
 
 </div>
 <div class="col">
@@ -130,7 +130,7 @@ Pretend that we have many CPUs
 <div class="columns">
 <div class="col">
 
-![h:350](./img/virtualization-vm.png)
+![w:560](./img/hypervisor-types.svg)
 
 </div>
 <div class="col">
@@ -242,7 +242,7 @@ Detect which one is used in kubernetes: `kubectl get nodes -o wide`
 <div class="columns">
 <div class="col">
 
-![h:500](./img/runc.png)
+![w:560](./img/runc-steps.svg)
 
 </div>
 <div class="col">
@@ -263,7 +263,7 @@ runc is a tool for running containers on Linux. On Windows, the equivalent is Mi
 
 # Orchestrators
 
-![](./img/orchestrators.png)
+![h:520](./img/container-landscape.svg)
 
 ---
 
@@ -675,7 +675,7 @@ If a user ID has no mapping inside the namespace, system calls return the value 
 <div class="columns">
 <div class="col">
 
-![w:500](./img/process-ns.png)
+![w:560](./img/pid-namespace.svg)
 
 </div>
 
@@ -699,7 +699,7 @@ If a user ID has no mapping inside the namespace, system calls return the value 
 <div class="columns">
 <div class="col">
 
-![w:350](./img/net-ns.png)
+![w:520](./img/bridge-networking.svg)
 
 </div>
 
@@ -729,7 +729,7 @@ ip a
 <div class="columns">
 <div class="col">
 
-![w:500](./img/mount-ns.png)
+![w:560](./img/mount-namespace.svg)
 
 </div>
 
@@ -760,7 +760,7 @@ findmnt /mnt   # nothing: the mount exists
 # IPC namespace
 
 
-![w:100%](./img/ipc-ns.png)
+![h:380](./img/ipc-namespace.svg)
 
  
 - Isolates inter-process communication resources (shared memory, semaphores, message queues)
@@ -789,7 +789,7 @@ The IPC namespace provides isolation for process communication mechanisms such a
 <div class="columns">
 <div class="col">
 
-![w:500](./img/cgroups.png)
+![w:560](./img/cgroup-tree.svg)
 
 </div>
 
@@ -913,7 +913,7 @@ docker exec <container> cat /proc/1/mountinfo | grep overlay
 <div class="columns">
 <div class="col">
 
-![h:500](./img/distro.png)
+![w:560](./img/distros-one-kernel.svg)
 
 </div>
 
@@ -929,7 +929,7 @@ What is different in each Linux distribution?
 # Linux vs Windows
 
 
-![w:1200](./img/linux-win.png)
+![h:480](./img/docker-linux-windows.svg)
 
 
 
@@ -1841,7 +1841,7 @@ It checks every action before it happens and asks:
 
 # All Together
 
-![h:100%](./img/together.png)
+![h:500](./img/security-layers.svg)
 
 ---
 

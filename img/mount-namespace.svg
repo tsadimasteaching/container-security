@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 800 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mount-namespace-title mount-namespace-desc" id="mount-namespace-root">
+    <title id="mount-namespace-title">Mount namespaces: each has its own mount table</title>
+    <desc id="mount-namespace-desc">The host and the container each have their own list of mount points. The container's root is an overlay of the image layers; a mount made in one namespace does not appear in the other.</desc>
+    <defs>
+      <style>#mount-namespace-root { font-family: 'Inter', 'Lato', system-ui, sans-serif; color: #1e1e1e; }
+      #mount-namespace-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#mount-namespace-root .diagram-container { overflow-x: visible; }
+}</style><marker id="mount-namespace-mount-namespace-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#555555"/></marker><marker id="mount-namespace-mount-namespace-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6db5"/></marker><marker id="mount-namespace-mount-namespace-arrow-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e08a1e"/></marker></defs>
+    <rect width="100%" height="100%" fill="#ffffff"/>
+    <rect x="16" y="24" width="368" height="236" rx="8" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1" fill-opacity="0.02" stroke-opacity="0.18"/>
+    <rect x="28" y="16" width="165" height="16" fill="#ffffff"/>
+    <text x="34" y="28" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">HOST MOUNT NAMESPACE</text>
+    <rect x="416" y="24" width="368" height="236" rx="8" fill="#2f6db5" stroke="#2f6db5" stroke-width="1" fill-opacity="0.03"/>
+    <rect x="428" y="16" width="203" height="16" fill="#ffffff"/>
+    <text x="434" y="28" fill="#1f4e8c" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">CONTAINER MOUNT NAMESPACE</text>
+    <rect x="32" y="48" width="336" height="40" rx="6" fill="#ffffff"/>
+    <rect x="32" y="48" width="336" height="40" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="48" y="73" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">/</text>
+    <text x="352" y="73" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="end">ext4 · /dev/nvme0n1p2</text>
+    <rect x="32" y="98" width="336" height="40" rx="6" fill="#ffffff"/>
+    <rect x="32" y="98" width="336" height="40" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="48" y="123" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">/home</text>
+    <text x="352" y="123" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="end">ext4</text>
+    <rect x="32" y="148" width="336" height="40" rx="6" fill="#ffffff"/>
+    <rect x="32" y="148" width="336" height="40" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="48" y="173" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">/proc</text>
+    <text x="352" y="173" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="end">proc · all processes</text>
+    <rect x="32" y="198" width="336" height="40" rx="6" fill="#ffffff"/>
+    <rect x="32" y="198" width="336" height="40" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="48" y="223" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">/var/lib/docker</text>
+    <text x="352" y="223" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="end">ext4 · images, volumes</text>
+    <rect x="432" y="48" width="336" height="40" rx="6" fill="#ffffff"/>
+    <rect x="432" y="48" width="336" height="40" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="448" y="73" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">/</text>
+    <text x="752" y="73" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="end">overlay · image layers + upper</text>
+    <rect x="432" y="98" width="336" height="40" rx="6" fill="#ffffff"/>
+    <rect x="432" y="98" width="336" height="40" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="448" y="123" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">/proc</text>
+    <text x="752" y="123" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="end">proc · own PID namespace</text>
+    <rect x="432" y="148" width="336" height="40" rx="6" fill="#ffffff"/>
+    <rect x="432" y="148" width="336" height="40" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="448" y="173" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">/etc/hosts</text>
+    <text x="752" y="173" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="end">bind mount from the host</text>
+    <rect x="432" y="198" width="336" height="40" rx="6" fill="#ffffff"/>
+    <rect x="432" y="198" width="336" height="40" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="448" y="223" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">/data</text>
+    <text x="752" y="223" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="end">volume</text>
+    <text x="400" y="292" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle" font-style="italic">mount -t tmpfs tmpfs /mnt in one namespace: /mnt stays empty in the other</text>
+</svg>

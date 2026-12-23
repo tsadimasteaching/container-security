@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 800 384" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="runc-steps-title runc-steps-desc" id="runc-steps-root">
+    <title id="runc-steps-title">What runc does with a bundle</title>
+    <desc id="runc-steps-desc">runc reads the bundle (config.json and the root filesystem), creates the namespaces, puts the process in its cgroup, switches to the container's root filesystem, applies capabilities and seccomp, and finally executes the application. runc then exits; the container is the application process.</desc>
+    <defs>
+      <style>#runc-steps-root { font-family: 'Inter', 'Lato', system-ui, sans-serif; color: #1e1e1e; }
+      #runc-steps-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#runc-steps-root .diagram-container { overflow-x: visible; }
+}</style><marker id="runc-steps-runc-steps-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#555555"/></marker><marker id="runc-steps-runc-steps-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6db5"/></marker><marker id="runc-steps-runc-steps-arrow-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e08a1e"/></marker></defs>
+    <rect width="100%" height="100%" fill="#ffffff"/>
+    <rect x="16" y="40" width="200" height="196" rx="8" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1" fill-opacity="0.02" stroke-opacity="0.18"/>
+    <rect x="28" y="32" width="88" height="16" fill="#ffffff"/>
+    <text x="34" y="44" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">OCI BUNDLE</text>
+    <path d="M 422,92 V 102" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#runc-steps-runc-steps-arrow)"/>
+    <path d="M 422,156 V 166" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#runc-steps-runc-steps-arrow)"/>
+    <path d="M 422,220 V 230" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#runc-steps-runc-steps-arrow)"/>
+    <path d="M 422,284 V 294" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#runc-steps-runc-steps-arrow)"/>
+    <path d="M 216,138 H 250" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#runc-steps-runc-steps-arrow)"/>
+    <path d="M 592,322 H 610 V 190 H 626" fill="none" stroke="#2f6db5" stroke-width="2" marker-end="url(#runc-steps-runc-steps-arrow-accent)"/>
+    <rect x="32" y="68" width="168" height="56" rx="6" fill="#ffffff"/>
+    <rect x="32" y="68" width="168" height="56" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="116.0" y="94.0" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">config.json</text>
+    <text x="116.0" y="112.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">process, mounts, limits</text>
+    <rect x="32" y="148" width="168" height="56" rx="6" fill="#ffffff"/>
+    <rect x="32" y="148" width="168" height="56" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="116.0" y="174.0" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">rootfs/</text>
+    <text x="116.0" y="192.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">unpacked image layers</text>
+    <text x="252" y="32" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">RUNC CREATE / START</text>
+    <rect x="252" y="40" width="340" height="52" rx="6" fill="#ffffff"/>
+    <rect x="252" y="40" width="340" height="52" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <circle cx="274" cy="66" r="11" fill="#2f6db5"/>
+    <text x="274" y="70" fill="#ffffff" font-size="12" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">1</text>
+    <text x="296" y="62" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">clone()</text>
+    <text x="296" y="81" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">new PID, mount, net, UTS, IPC namespaces</text>
+    <rect x="252" y="104" width="340" height="52" rx="6" fill="#ffffff"/>
+    <rect x="252" y="104" width="340" height="52" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <circle cx="274" cy="130" r="11" fill="#2f6db5"/>
+    <text x="274" y="134" fill="#ffffff" font-size="12" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">2</text>
+    <text x="296" y="126" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">cgroup</text>
+    <text x="296" y="145" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">write the PID to its cgroup: limits</text>
+    <rect x="252" y="168" width="340" height="52" rx="6" fill="#ffffff"/>
+    <rect x="252" y="168" width="340" height="52" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <circle cx="274" cy="194" r="11" fill="#2f6db5"/>
+    <text x="274" y="198" fill="#ffffff" font-size="12" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">3</text>
+    <text x="296" y="190" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">pivot_root()</text>
+    <text x="296" y="209" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">switch to rootfs/, mount /proc, /dev</text>
+    <rect x="252" y="232" width="340" height="52" rx="6" fill="#ffffff"/>
+    <rect x="252" y="232" width="340" height="52" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <circle cx="274" cy="258" r="11" fill="#2f6db5"/>
+    <text x="274" y="262" fill="#ffffff" font-size="12" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">4</text>
+    <text x="296" y="254" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">drop privileges</text>
+    <text x="296" y="273" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">capabilities, no_new_privs, seccomp</text>
+    <rect x="252" y="296" width="340" height="52" rx="6" fill="#ffffff"/>
+    <rect x="252" y="296" width="340" height="52" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <circle cx="274" cy="322" r="11" fill="#2f6db5"/>
+    <text x="274" y="326" fill="#ffffff" font-size="12" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">5</text>
+    <text x="296" y="318" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">execve()</text>
+    <text x="296" y="337" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">replace runc with the application</text>
+    <rect x="628" y="148" width="156" height="84" rx="6" fill="#ffffff"/>
+    <rect x="628" y="148" width="156" height="84" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="706.0" y="165.8" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Container</text>
+    <text x="706.0" y="187.0" fill="#1f4e8c" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">your application,</text>
+    <text x="706.0" y="205.0" fill="#1f4e8c" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">PID 1 in its</text>
+    <text x="706.0" y="223.0" fill="#1f4e8c" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">namespaces</text>
+    <text x="706" y="262" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle" font-style="italic">runc has exited;</text>
+    <text x="706" y="280" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle" font-style="italic">the shim stays</text>
+    <text x="706" y="298" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle" font-style="italic">as its parent</text>
+</svg>

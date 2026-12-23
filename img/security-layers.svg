@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 800 424" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="security-layers-title security-layers-desc" id="security-layers-root">
+    <title id="security-layers-title">The kernel features that confine a container</title>
+    <desc id="security-layers-desc">A container process passes through several independent layers: user and other namespaces decide who it is and what it sees, cgroups what it may use, capabilities which privileges it has, seccomp which system calls it may make, and AppArmor or SELinux which resources it may touch.</desc>
+    <defs>
+      <style>#security-layers-root { font-family: 'Inter', 'Lato', system-ui, sans-serif; color: #1e1e1e; }
+      #security-layers-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#security-layers-root .diagram-container { overflow-x: visible; }
+}</style><marker id="security-layers-security-layers-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#555555"/></marker><marker id="security-layers-security-layers-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6db5"/></marker><marker id="security-layers-security-layers-arrow-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e08a1e"/></marker></defs>
+    <rect width="100%" height="100%" fill="#ffffff"/>
+    <rect x="16" y="16" width="244" height="44" rx="6" fill="#ffffff"/>
+    <rect x="16" y="16" width="244" height="44" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="138.0" y="43.25" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">container</text>
+    <rect x="278" y="16" width="244" height="44" rx="6" fill="#ffffff"/>
+    <rect x="278" y="16" width="244" height="44" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="400.0" y="43.25" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">container</text>
+    <rect x="540" y="16" width="244" height="44" rx="6" fill="#ffffff"/>
+    <rect x="540" y="16" width="244" height="44" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="662.0" y="43.25" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">container</text>
+    <rect x="16" y="76" width="768" height="38" rx="6" fill="#ffffff"/>
+    <rect x="16" y="76" width="768" height="38" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="32" y="100.0" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">user namespace</text>
+    <text x="768" y="100.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="end">who you are: root inside, a normal UID outside</text>
+    <rect x="16" y="122" width="768" height="38" rx="6" fill="#ffffff"/>
+    <rect x="16" y="122" width="768" height="38" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="32" y="146.0" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">namespaces</text>
+    <text x="768" y="146.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="end">what you see: processes, network, mounts, hostname</text>
+    <rect x="16" y="168" width="768" height="38" rx="6" fill="#ffffff"/>
+    <rect x="16" y="168" width="768" height="38" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="32" y="192.0" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">cgroups</text>
+    <text x="768" y="192.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="end">what you use: memory, CPU, I/O, processes</text>
+    <rect x="16" y="214" width="768" height="38" rx="6" fill="#ffffff"/>
+    <rect x="16" y="214" width="768" height="38" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="32" y="238.0" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">capabilities</text>
+    <text x="768" y="238.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="end">which privileges: a few pieces of root</text>
+    <rect x="16" y="260" width="768" height="38" rx="6" fill="#ffffff"/>
+    <rect x="16" y="260" width="768" height="38" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="32" y="284.0" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">seccomp</text>
+    <text x="768" y="284.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="end">which system calls you may make</text>
+    <rect x="16" y="306" width="768" height="38" rx="6" fill="#ffffff"/>
+    <rect x="16" y="306" width="768" height="38" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="32" y="330.0" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">AppArmor / SELinux</text>
+    <text x="768" y="330.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="end">which files and resources you may touch</text>
+    <rect x="16" y="356" width="768" height="52" rx="6" fill="#ffffff"/>
+    <rect x="16" y="356" width="768" height="52" rx="6" fill="#fdecd5" stroke="#e08a1e" stroke-width="1.2"/>
+    <text x="400.0" y="380.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Linux kernel</text>
+    <text x="400.0" y="398.0" fill="#9a5a0e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">one kernel, shared by all containers</text>
+</svg>

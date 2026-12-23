@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 800 368" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cgroup-tree-title cgroup-tree-desc" id="cgroup-tree-root">
+    <title id="cgroup-tree-title">A container's cgroup in the cgroup v2 tree</title>
+    <desc id="cgroup-tree-desc">cgroup v2 is one tree under /sys/fs/cgroup. Docker puts every container in its own cgroup and writes the limits of docker run into its files; the kernel enforces them for every process listed in cgroup.procs.</desc>
+    <defs>
+      <style>#cgroup-tree-root { font-family: 'Inter', 'Lato', system-ui, sans-serif; color: #1e1e1e; }
+      #cgroup-tree-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#cgroup-tree-root .diagram-container { overflow-x: visible; }
+}</style><marker id="cgroup-tree-cgroup-tree-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#555555"/></marker><marker id="cgroup-tree-cgroup-tree-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6db5"/></marker><marker id="cgroup-tree-cgroup-tree-arrow-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e08a1e"/></marker></defs>
+    <rect width="100%" height="100%" fill="#ffffff"/>
+    <path d="M 126,72 V 110" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#cgroup-tree-cgroup-tree-arrow)"/>
+    <path d="M 236,48 H 406 V 110" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#cgroup-tree-cgroup-tree-arrow)"/>
+    <path d="M 126,160 V 198" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#cgroup-tree-cgroup-tree-arrow)"/>
+    <path d="M 406,160 V 198" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#cgroup-tree-cgroup-tree-arrow)"/>
+    <rect x="16" y="24" width="220" height="48" rx="6" fill="#ffffff"/>
+    <rect x="16" y="24" width="220" height="48" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="126.0" y="52.9" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">/sys/fs/cgroup</text>
+    <rect x="16" y="112" width="220" height="48" rx="6" fill="#ffffff"/>
+    <rect x="16" y="112" width="220" height="48" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="126.0" y="140.9" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">user.slice</text>
+    <rect x="296" y="112" width="220" height="48" rx="6" fill="#ffffff"/>
+    <rect x="296" y="112" width="220" height="48" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="406.0" y="140.9" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">system.slice</text>
+    <rect x="16" y="200" width="220" height="48" rx="6" fill="#ffffff"/>
+    <rect x="16" y="200" width="220" height="48" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="126.0" y="228.9" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">user-1000.slice</text>
+    <rect x="296" y="200" width="488" height="152" rx="6" fill="#ffffff"/>
+    <rect x="296" y="200" width="488" height="152" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="312" y="224" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">docker-3f2a9c….scope</text>
+    <text x="768" y="224" fill="#1f4e8c" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="end">one container</text>
+    <text x="312" y="252" fill="#1e1e1e" font-size="12" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">memory.max</text>
+    <text x="456" y="252" fill="#1f4e8c" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">536870912</text>
+    <text x="768" y="252" fill="#555555" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="end">--memory 512m</text>
+    <text x="312" y="276" fill="#1e1e1e" font-size="12" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">cpu.max</text>
+    <text x="456" y="276" fill="#1f4e8c" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">50000 100000</text>
+    <text x="768" y="276" fill="#555555" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="end">--cpus 0.5</text>
+    <text x="312" y="300" fill="#1e1e1e" font-size="12" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">pids.max</text>
+    <text x="456" y="300" fill="#1f4e8c" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">100</text>
+    <text x="768" y="300" fill="#555555" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="end">--pids-limit 100</text>
+    <text x="312" y="324" fill="#1e1e1e" font-size="12" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">cgroup.procs</text>
+    <text x="456" y="324" fill="#1f4e8c" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start">4321 4335 4336</text>
+    <text x="768" y="324" fill="#555555" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="end">its processes</text>
+</svg>

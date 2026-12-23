@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="container-landscape-title container-landscape-desc" id="container-landscape-root">
+    <title id="container-landscape-title">The container landscape by layer</title>
+    <desc id="container-landscape-desc">Orchestrators manage containers on many hosts; engines and CLIs serve a user on one host; high-level runtimes manage images and containers; low-level OCI runtimes create the process on the kernel.</desc>
+    <defs>
+      <style>#container-landscape-root { font-family: 'Inter', 'Lato', system-ui, sans-serif; color: #1e1e1e; }
+      #container-landscape-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#container-landscape-root .diagram-container { overflow-x: visible; }
+}</style><marker id="container-landscape-container-landscape-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#555555"/></marker><marker id="container-landscape-container-landscape-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6db5"/></marker><marker id="container-landscape-container-landscape-arrow-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e08a1e"/></marker></defs>
+    <rect width="100%" height="100%" fill="#ffffff"/>
+    <text x="16" y="50" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">ORCHESTRATORS</text>
+    <text x="16" y="70" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">many hosts</text>
+    <rect x="224" y="28" width="131" height="52" rx="6" fill="#ffffff"/>
+    <rect x="224" y="28" width="131" height="52" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="289.5" y="59.25" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Kubernetes</text>
+    <rect x="367" y="28" width="131" height="52" rx="6" fill="#ffffff"/>
+    <rect x="367" y="28" width="131" height="52" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="432.5" y="59.25" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Nomad</text>
+    <rect x="510" y="28" width="131" height="52" rx="6" fill="#ffffff"/>
+    <rect x="510" y="28" width="131" height="52" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="575.5" y="59.25" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Docker Swarm</text>
+    <rect x="653" y="28" width="131" height="52" rx="6" fill="#ffffff"/>
+    <rect x="653" y="28" width="131" height="52" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="718.5" y="59.25" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Amazon ECS</text>
+    <text x="16" y="134" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">ENGINES AND CLIS</text>
+    <text x="16" y="154" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">one host, for a user</text>
+    <rect x="224" y="112" width="179" height="52" rx="6" fill="#ffffff"/>
+    <rect x="224" y="112" width="179" height="52" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="313.5" y="143.25" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Docker</text>
+    <rect x="415" y="112" width="179" height="52" rx="6" fill="#ffffff"/>
+    <rect x="415" y="112" width="179" height="52" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="504.5" y="143.25" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Podman</text>
+    <rect x="605" y="112" width="179" height="52" rx="6" fill="#ffffff"/>
+    <rect x="605" y="112" width="179" height="52" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="694.5" y="143.25" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">nerdctl</text>
+    <text x="16" y="218" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">HIGH-LEVEL RUNTIMES</text>
+    <text x="16" y="238" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">images, containers, CRI</text>
+    <rect x="224" y="196" width="274" height="52" rx="6" fill="#ffffff"/>
+    <rect x="224" y="196" width="274" height="52" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="361.0" y="227.25" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">containerd</text>
+    <rect x="510" y="196" width="274" height="52" rx="6" fill="#ffffff"/>
+    <rect x="510" y="196" width="274" height="52" rx="6" fill="#dde9f7" stroke="#2f6db5" stroke-width="1.2"/>
+    <text x="647.0" y="227.25" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">CRI-O</text>
+    <text x="16" y="302" fill="#555555" font-size="11" font-weight="500" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.12em">LOW-LEVEL OCI RUNTIMES</text>
+    <text x="16" y="322" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="start">create the process</text>
+    <rect x="224" y="280" width="131" height="52" rx="6" fill="#ffffff"/>
+    <rect x="224" y="280" width="131" height="52" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="289.5" y="311.25" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">runc</text>
+    <rect x="367" y="280" width="131" height="52" rx="6" fill="#ffffff"/>
+    <rect x="367" y="280" width="131" height="52" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="432.5" y="311.25" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">crun</text>
+    <rect x="510" y="280" width="131" height="52" rx="6" fill="#ffffff"/>
+    <rect x="510" y="280" width="131" height="52" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="575.5" y="311.25" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">gVisor (runsc)</text>
+    <rect x="653" y="280" width="131" height="52" rx="6" fill="#ffffff"/>
+    <rect x="653" y="280" width="131" height="52" rx="6" fill="#1e1e1e" stroke="#555555" stroke-width="1.2" fill-opacity="0.05"/>
+    <text x="718.5" y="311.25" fill="#1e1e1e" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Kata</text>
+    <rect x="224" y="372" width="560" height="36" rx="6" fill="#ffffff"/>
+    <rect x="224" y="372" width="560" height="36" rx="6" fill="#fdecd5" stroke="#e08a1e" stroke-width="1.2"/>
+    <text x="504.0" y="394.9" fill="#1e1e1e" font-size="14" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Linux kernel: namespaces, cgroups</text>
+</svg>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 800 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="distros-one-kernel-title distros-one-kernel-desc" id="distros-one-kernel-root">
+    <title id="distros-one-kernel-title">Different distributions, one kernel</title>
+    <desc id="distros-one-kernel-desc">Containers from different distributions bring their own user space: C library, package manager, tools. They all make system calls to the same kernel, the host's.</desc>
+    <defs>
+      <style>#distros-one-kernel-root { font-family: 'Inter', 'Lato', system-ui, sans-serif; color: #1e1e1e; }
+      #distros-one-kernel-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#distros-one-kernel-root .diagram-container { overflow-x: visible; }
+}</style><marker id="distros-one-kernel-distros-one-kernel-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#555555"/></marker><marker id="distros-one-kernel-distros-one-kernel-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f6db5"/></marker><marker id="distros-one-kernel-distros-one-kernel-arrow-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e08a1e"/></marker></defs>
+    <rect width="100%" height="100%" fill="#ffffff"/>
+    <path d="M 106,120 V 176" fill="none" stroke="#e08a1e" stroke-width="1.5" marker-end="url(#distros-one-kernel-distros-one-kernel-arrow-orange)"/>
+    <path d="M 300,120 V 176" fill="none" stroke="#e08a1e" stroke-width="1.5" marker-end="url(#distros-one-kernel-distros-one-kernel-arrow-orange)"/>
+    <path d="M 494,120 V 176" fill="none" stroke="#e08a1e" stroke-width="1.5" marker-end="url(#distros-one-kernel-distros-one-kernel-arrow-orange)"/>
+    <path d="M 688,120 V 176" fill="none" stroke="#e08a1e" stroke-width="1.5" marker-end="url(#distros-one-kernel-distros-one-kernel-arrow-orange)"/>
+    <rect x="349" y="142" width="103" height="18" rx="2" fill="#ffffff"/>
+    <text x="400" y="156" fill="#9a5a0e" font-size="12" font-weight="400" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SYSTEM CALLS</text>
+    <rect x="16" y="24" width="180" height="96" rx="6" fill="#ffffff"/>
+    <rect x="16" y="24" width="180" height="96" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="106.0" y="56.8" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">debian:13</text>
+    <text x="106.0" y="78.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">glibc</text>
+    <text x="106.0" y="96.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">apt, bash</text>
+    <rect x="210" y="24" width="180" height="96" rx="6" fill="#ffffff"/>
+    <rect x="210" y="24" width="180" height="96" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="300.0" y="56.8" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">alpine:3.23</text>
+    <text x="300.0" y="78.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">musl</text>
+    <text x="300.0" y="96.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">apk, BusyBox</text>
+    <rect x="404" y="24" width="180" height="96" rx="6" fill="#ffffff"/>
+    <rect x="404" y="24" width="180" height="96" rx="6" fill="#ffffff" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="494.0" y="56.8" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">ubuntu:24.04</text>
+    <text x="494.0" y="78.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">glibc</text>
+    <text x="494.0" y="96.0" fill="#555555" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">apt, bash</text>
+    <rect x="598" y="24" width="180" height="96" rx="6" fill="#ffffff"/>
+    <rect x="598" y="24" width="180" height="96" rx="6" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.2" stroke-dasharray="4,3" fill-opacity="0.02" stroke-opacity="0.35"/>
+    <text x="688.0" y="56.8" fill="#555555" font-size="16" font-weight="600" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" text-anchor="middle">scratch</text>
+    <text x="688.0" y="78.0" fill="#666666" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">nothing</text>
+    <text x="688.0" y="96.0" fill="#666666" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">only your binary</text>
+    <rect x="16" y="178" width="768" height="64" rx="6" fill="#ffffff"/>
+    <rect x="16" y="178" width="768" height="64" rx="6" fill="#fdecd5" stroke="#e08a1e" stroke-width="1.2"/>
+    <text x="400.0" y="208.0" fill="#1e1e1e" font-size="16" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Linux kernel of the host</text>
+    <text x="400.0" y="226.0" fill="#9a5a0e" font-size="13" font-weight="400" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">uname -r prints the same version in every container</text>
+    <rect x="16" y="258" width="768" height="52" rx="6" fill="#ffffff"/>
+    <rect x="16" y="258" width="768" height="52" rx="6" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="1.2"/>
+    <text x="400.0" y="289.25" fill="#ffffff" font-size="15" font-weight="600" font-family="'Inter', 'Lato', system-ui, sans-serif" text-anchor="middle">Hardware</text>
+</svg>
