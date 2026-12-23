@@ -10,7 +10,7 @@ profile docker-deny-write-etc flags=(attach_disconnected,mediate_deleted) {
   network,
   capability,
 
-  deny /etc/** w,     # ...but never writes below /etc
+  audit deny /etc/** w,   # ...but never writes below /etc, logged
 
   # keep the protections of docker-default
   deny @{PROC}/sys/kernel/** w,

@@ -819,7 +819,7 @@ profile docker-deny-write-etc flags=(attach_disconnected,mediate_deleted) {
   network,
   capability,
 
-  deny /etc/** w,     # ...but never writes below /etc
+  audit deny /etc/** w,   # ...but never writes below /etc, logged
 
   # keep the protections of docker-default
   deny @{PROC}/sys/kernel/** w,
@@ -839,7 +839,7 @@ profile docker-deny-write-etc flags=(attach_disconnected,mediate_deleted) {
 | `file,` | Grants **all file operations** by default (read, write, execute, create, delete). Specific `deny` rules below override this. |
 | `network,` | Allows **all network operations** (TCP, UDP, raw sockets, etc.). |
 | `capability,` | Allows **all Linux capabilities**. The container's capabilities are already restricted by Docker — AppArmor doesn't need to duplicate that. |
-| `deny /etc/** w,` | **Explicitly denies** write access to anything under `/etc/`. The `**` glob matches all files and subdirectories recursively. `deny` rules always take precedence over allow rules — even though `file,` allows everything, this blocks `/etc/` writes. |
+| `audit deny /etc/** w,` | **Explicitly denies** write access to anything under `/etc/`. The `**` glob matches all files and subdirectories recursively. `deny` rules always take precedence over allow rules — even though `file,` allows everything, this blocks `/etc/` writes. `audit` writes each denial to the kernel log; without it, an explicit `deny` rule is silent. |
 | `deny @{PROC}/sys/kernel/** w,` `deny /sys/[^f]*/** w,` | Keep two protections of Docker's default profile: no writes to kernel settings under `/proc/sys/kernel` and to `/sys` (except `/sys/fs`). |
 | `deny mount,` | The container may not mount filesystems. Docker sets up the container's mounts **before** the profile applies, so the container does not need `mount`. |
 
@@ -864,7 +864,23 @@ sudo aa-status | grep docker-deny
 docker run --rm --security-opt apparmor=docker-deny-write-etc apparmor-test
 ```
 
-The write to `/etc/testfile` will be **denied** by AppArmor.
+The write to `/etc/testfile` will be **denied** by AppArmor:
+
+```
+/test.sh: line 2: can't create /etc/testfile: Permission denied
+```
+
+**7. Find the denial in the kernel log:**
+
+```bash
+sudo dmesg | grep apparmor        # or: sudo journalctl -k | grep apparmor
+```
+
+```
+audit: type=1400 ...: apparmor="DENIED" operation="mknod" profile="docker-deny-write-etc" name="/etc/testfile" comm="test.sh" ...
+```
+
+> **Try it:** remove the word `audit` from the profile, reload it with `sudo apparmor_parser -r -W /etc/apparmor.d/docker-deny-write-etc` and run the container again. The write still fails, but nothing is logged: an explicit `deny` rule is silent. Accesses that no rule allows are logged without `audit`.
 
 ### Hardening Docker Compose
 
