@@ -1239,7 +1239,7 @@ Other images: `RUN adduser -D app` (Alpine/BusyBox) or `RUN useradd -r app` (Deb
 Keeps final image clean by excluding build tools and secrets.
 
 ```dockerfile
-### Stage 1: Build the frontend ###
+# Stage 1: Build the frontend
 FROM node:24-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
@@ -1247,7 +1247,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-### Stage 2: Serve with NGINX ###
+# Stage 2: Serve with NGINX
 FROM nginx:1.30-alpine
 COPY --from=builder /app/build /usr/share/nginx/html
 EXPOSE 80

@@ -5,14 +5,14 @@
 # Use it with a .dockerignore that excludes .git, .env and test files,
 # and give API_KEY at run time as a secret, never in the image.
 
-### Stage 1: install dependencies into a virtual environment ###
+# Stage 1: install dependencies into a virtual environment
 FROM python:3.12-slim AS builder
 WORKDIR /build
 RUN python -m venv /venv
 COPY requirements.txt .
 RUN /venv/bin/pip install --no-cache-dir -r requirements.txt
 
-### Stage 2: minimal runtime ###
+# Stage 2: minimal runtime
 FROM python:3.12-slim
 # (pin by digest in production: python:3.12-slim@sha256:...)
 RUN groupadd --system --gid 10001 app \
