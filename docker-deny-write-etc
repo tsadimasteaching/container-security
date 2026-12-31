@@ -9,6 +9,7 @@ profile docker-deny-write-etc flags=(attach_disconnected,mediate_deleted) {
   file,               # allow file access in general...
   network,
   capability,
+  signal,             # let "docker stop" reach the application
 
   audit deny /etc/** w,   # ...but never writes below /etc, logged
 

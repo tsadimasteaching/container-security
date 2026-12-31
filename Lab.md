@@ -818,6 +818,7 @@ profile docker-deny-write-etc flags=(attach_disconnected,mediate_deleted) {
   file,               # allow file access in general...
   network,
   capability,
+  signal,             # let "docker stop" reach the application
 
   audit deny /etc/** w,   # ...but never writes below /etc, logged
 
@@ -839,11 +840,12 @@ profile docker-deny-write-etc flags=(attach_disconnected,mediate_deleted) {
 | `file,` | Grants **all file operations** by default (read, write, execute, create, delete). Specific `deny` rules below override this. |
 | `network,` | Allows **all network operations** (TCP, UDP, raw sockets, etc.). |
 | `capability,` | Allows **all Linux capabilities**. The container's capabilities are already restricted by Docker — AppArmor doesn't need to duplicate that. |
+| `signal,` | Allows the container to **receive signals**. Without it, Ubuntu 24.04 blocks the `SIGTERM` of `docker stop`, and the container is killed after 10 seconds. |
 | `audit deny /etc/** w,` | **Explicitly denies** write access to anything under `/etc/`. The `**` glob matches all files and subdirectories recursively. `deny` rules always take precedence over allow rules — even though `file,` allows everything, this blocks `/etc/` writes. `audit` writes each denial to the kernel log; without it, an explicit `deny` rule is silent. |
 | `deny @{PROC}/sys/kernel/** w,` `deny /sys/[^f]*/** w,` | Keep two protections of Docker's default profile: no writes to kernel settings under `/proc/sys/kernel` and to `/sys` (except `/sys/fs`). |
 | `deny mount,` | The container may not mount filesystems. Docker sets up the container's mounts **before** the profile applies, so the container does not need `mount`. |
 
-> **Key concept:** AppArmor uses a **default-deny with explicit allows** or **default-allow with explicit denies** model. This profile uses the latter — it allows everything (`file, network, capability`) and then specifically denies writing to `/etc/`. The `deny` keyword is special: it **always wins** over allow rules and cannot be overridden.
+> **Key concept:** AppArmor uses a **default-deny with explicit allows** or **default-allow with explicit denies** model. This profile uses the latter — it allows everything (`file, network, capability, signal`) and then specifically denies writing to `/etc/`. The `deny` keyword is special: it **always wins** over allow rules and cannot be overridden.
 
 Copy it from this repository:
 ```bash
